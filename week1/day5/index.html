@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5: Linux for Hackers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            min-height: 100vh;
+            padding: 20px;
+            color: #0f0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border: 2px solid #0f0;
+            padding: 20px;
+            background: #0a0a0a;
+        }
+        
+        .header h1 {
+            color: #0f0;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        
+        .header p {
+            color: #0a0;
+            font-size: 1.1em;
+        }
+        
+        .slideshow-container {
+            position: relative;
+            background: #0a0a0a;
+            border: 2px solid #0f0;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .slide {
+            display: none;
+            padding: 40px;
+            text-align: left;
+            min-height: 600px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide h2 {
+            color: #0f0;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0f0;
+            padding-bottom: 15px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        
+        .slide h3 {
+            color: #0f0;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .slide p, .slide li {
+            font-size: 0.95em;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            color: #0f0;
+        }
+        
+        .slide ul {
+            margin-left: 30px;
+        }
+        
+        .slide li {
+            margin-bottom: 8px;
+        }
+        
+        .code-block {
+            background: #000;
+            border: 1px solid #0f0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+            font-size: 0.85em;
+            overflow-x: auto;
+            color: #0f0;
+        }
+        
+        .analogy-box {
+            background: #0a0a0a;
+            border-left: 4px solid #0f0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 3px;
+        }
+        
+        .analogy-box strong {
+            color: #0f0;
+        }
+        
+        .example-box {
+            background: #0a0a0a;
+            border-left: 4px solid #00ff00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 3px;
+        }
+        
+        .example-box strong {
+            color: #00ff00;
+        }
+        
+        .terminal {
+            background: #000;
+            border: 1px solid #0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-size: 0.85em;
+            color: #0f0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #0a0a0a;
+            border: 2px solid #0f0;
+            border-radius: 5px;
+        }
+        
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+        
+        button:hover {
+            background: #0a0;
+            text-shadow: 0 0 5px #000;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .slide-counter {
+            color: #0f0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: #333;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #0f0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #0f0;
+            transition: width 0.3s ease;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0f0;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            text-shadow: 0 0 10px #0f0;
+        }
+        
+        .key-takeaway {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 3px;
+            margin: 15px 0;
+            font-weight: bold;
+            border: 1px solid #0f0;
+            text-shadow: 0 0 5px #0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <h1>🐧 Day 5: Linux for Hackers</h1>
+            <p>Master the Command Line - Essential Tools & Techniques</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Welcome to the Hacker's OS</h2>
+                <p>Why do all hackers use Linux? Because it gives you POWER and CONTROL!</p>
+                <div class="analogy-box">
+                    <strong>🏎️ Car Analogy:</strong> Windows is a car with no hood - you can't see the engine. Linux is a car with the hood open - you can tweak everything!
+                </div>
+                <p>Today we'll learn:</p>
+                <ul>
+                    <li>Why Linux is perfect for hacking</li>
+                    <li>Essential command-line tools</li>
+                    <li>File permissions and security</li>
+                    <li>Networking commands</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: What is Linux?</h2>
+                <p><strong>Linux</strong> is a free, open-source operating system used by hackers, servers, and developers.</p>
+                <h3>Key Features:</h3>
+                <ul>
+                    <li>Open-source (you can see the code!)</li>
+                    <li>Free to download and use</li>
+                    <li>Used on servers worldwide</li>
+                    <li>Powerful command line (terminal)</li>
+                    <li>More secure than Windows for advanced users</li>
+                </ul>
+                <div class="example-box">
+                    <strong>📊 Fact:</strong> 99% of supercomputers run Linux. Most servers powering the internet run Linux!
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: Why Hackers Love Linux</h2>
+                <h3>Reasons Hackers Prefer Linux:</h3>
+                <ul>
+                    <li><strong>Full Control:</strong> Command line gives complete control</li>
+                    <li><strong>Pre-installed Tools:</strong> Hacking tools built-in or easy to install</li>
+                    <li><strong>Transparency:</strong> See the source code - understand everything</li>
+                    <li><strong>Powerful Networking:</strong> Network tools built into OS</li>
+                    <li><strong>Easy Automation:</strong> Write scripts to automate attacks</li>
+                </ul>
+                <div class="key-takeaway">
+                    Linux = The keys to the kingdom. Windows = The car door only opens from outside.
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: The Terminal - Your New Best Friend</h2>
+                <p>The <strong>terminal</strong> is where hackers do their work. It's a text-based interface to your computer.</p>
+                <div class="code-block">
+$ whoami<br>
+root<br>
+<br>
+$ pwd<br>
+/home/hacker<br>
+<br>
+$ ls<br>
+Documents  Downloads  Pictures
+                </div>
+                <div class="analogy-box">
+                    <strong>🎮 Game Controller Analogy:</strong> Terminal is like a game controller. GUI is one button, terminal has 1000 buttons hidden under menus. More power!
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: Essential Commands - Navigation</h2>
+                <p>These commands help you move around the file system:</p>
+                <div class="code-block">
+pwd          # Print Working Directory (where are you?)<br>
+ls           # List files in current directory<br>
+cd /home     # Change Directory to /home<br>
+cd ..        # Go up one level<br>
+ls -la       # List with permissions and hidden files
+                </div>
+                <div class="example-box">
+                    <strong>💡 Try It:</strong> Open terminal in Kali, type "pwd" and press Enter. See where you are!
+                </div>
+            </div>
+            
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: Essential Commands - File Management</h2>
+                <p>Commands to create, edit, and delete files:</p>
+                <div class="code-block">
+touch file.txt       # Create empty file<br>
+mkdir folder         # Make directory<br>
+cat file.txt         # Show file contents<br>
+rm file.txt          # Delete file<br>
+cp file.txt copy.txt # Copy file<br>
+mv file.txt newfile.txt # Rename/Move file
+                </div>
+                <div class="analogy-box">
+                    <strong>⚠️ Warning:</strong> rm command deletes FOREVER. No trash can in Linux. Be careful!
+                </div>
+            </div>
+            
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: Permissions - The Gatekeepers</h2>
+                <p><strong>Permissions</strong> control who can read, write, or execute files.</p>
+                <div class="code-block">
+-rw-r--r--  (owner can read/write, others can read)<br>
+<br>
+drwxrwxr-x  (owner can do everything, group can rwx, others can rx)<br>
+<br>
+chmod 755 script.sh  (change permissions to rwxr-xr-x)
+                </div>
+                <h3>Permission Levels:</h3>
+                <ul>
+                    <li><strong>r (read):</strong> Can view file</li>
+                    <li><strong>w (write):</strong> Can edit/delete file</li>
+                    <li><strong>x (execute):</strong> Can run file as program</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: Users & Root - The Admin Account</h2>
+                <p><strong>Root</strong> is the administrator account with full power.</p>
+                <div class="code-block">
+whoami               # Show current user<br>
+sudo command         # Run as root (temporary)<br>
+sudo su              # Become root user<br>
+exit                 # Leave root account
+                </div>
+                <div class="analogy-box">
+                    <strong>🔑 Key Analogy:</strong> Regular user = Guest in hotel. Root = Hotel owner. Root can change locks, access any room, delete anything!
+                </div>
+                <div class="key-takeaway">
+                    Many hacks try to get root access. If attacker gets root, they own your computer!
+                </div>
+            </div>
+            
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: Searching Files - grep</h2>
+                <p><strong>grep</strong> searches for text in files. EXTREMELY powerful for hackers!</p>
+                <div class="code-block">
+grep "password" *.txt          # Find "password" in all txt files<br>
+grep -r "secret" /home         # Search recursively in /home<br>
+grep -i "USER" file.txt        # Case-insensitive search<br>
+grep "^admin" /etc/passwd      # Find lines starting with "admin"
+                </div>
+                <div class="example-box">
+                    <strong>💡 Hacker Use:</strong> Find hardcoded passwords, API keys, or sensitive info in files!
+                </div>
+            </div>
+            
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: Networking Commands - ifconfig</h2>
+                <p><strong>ifconfig</strong> shows your network configuration.</p>
+                <div class="code-block">
+ifconfig              # Show network interfaces<br>
+ifconfig eth0         # Show specific interface<br>
+ip addr show          # Modern alternative to ifconfig
+                </div>
+                <h3>What You See:</h3>
+                <ul>
+                    <li><strong>IP Address:</strong> Your network address</li>
+                    <li><strong>MAC Address:</strong> Physical network card ID</li>
+                    <li><strong>Netmask:</strong> Network range</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: Networking Commands - ping</h2>
+                <p><strong>ping</strong> tests if a computer is reachable on the network.</p>
+                <div class="code-block">
+ping google.com              # Ping Google<br>
+ping 192.168.1.1             # Ping by IP<br>
+ping -c 4 192.168.1.100      # Send 4 packets then stop
+                </div>
+                <div class="analogy-box">
+                    <strong>📡 Sonar Analogy:</strong> Ping is like sonar. You send a signal and wait for echo. If echo comes back, target is alive!
+                </div>
+            </div>
+            
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: Port Scanning - nmap</h2>
+                <p><strong>nmap</strong> (Network Mapper) is THE essential hacking tool. It scans for open ports!</p>
+                <div class="code-block">
+nmap 192.168.1.100           # Scan target<br>
+nmap -p 22,80,443 target     # Scan specific ports<br>
+nmap -sV target              # Detect service versions<br>
+nmap -O target               # Detect OS
+                </div>
+                <div class="example-box">
+                    <strong>🎯 Recon Phase:</strong> Every hacker starts with nmap. Find open ports = find entry points!
+                </div>
+            </div>
+            
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: Viewing Running Processes - ps</h2>
+                <p><strong>ps</strong> shows running processes. Understand what's happening on the system.</p>
+                <div class="code-block">
+ps                # Show processes for current user<br>
+ps aux            # Show ALL processes with details<br>
+ps aux | grep ssh # Find SSH process<br>
+top               # Real-time process monitor
+                </div>
+                <div class="example-box">
+                    <strong>💡 Detection:</strong> If you run a hacking tool, 'ps aux' shows it. Hide yourself or use stealth!
+                </div>
+            </div>
+            
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: Managing Services - systemctl</h2>
+                <p><strong>systemctl</strong> controls system services like SSH, web servers, etc.</p>
+                <div class="code-block">
+systemctl start ssh          # Start SSH service<br>
+systemctl stop ssh           # Stop SSH service<br>
+systemctl restart ssh        # Restart service<br>
+systemctl enable ssh         # Auto-start on boot<br>
+systemctl status ssh         # Check service status
+                </div>
+            </div>
+            
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Viewing Logs - tail and cat</h2>
+                <p><strong>Logs</strong> record what happens on a system. Hackers check logs to hide their tracks!</p>
+                <div class="code-block">
+tail /var/log/auth.log       # Last 10 lines of log<br>
+tail -f /var/log/auth.log    # Follow log in real-time<br>
+tail -n 50 /var/log/ssh      # Last 50 lines<br>
+cat /var/log/auth.log | grep "failed" # Find failed logins
+                </div>
+                <div class="key-takeaway">
+                    Professional hackers ALWAYS cover their logs. Amateur hackers get caught!
+                </div>
+            </div>
+            
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Installing Software - apt</h2>
+                <p><strong>apt</strong> installs and updates software packages in Linux.</p>
+                <div class="code-block">
+sudo apt update              # Update package list<br>
+sudo apt install nmap        # Install nmap<br>
+sudo apt upgrade             # Upgrade all packages<br>
+sudo apt remove nmap         # Uninstall nmap
+                </div>
+                <div class="example-box">
+                    <strong>💡 Installation:</strong> Kali Linux pre-installs 600+ hacking tools. But you can install more with apt!
+                </div>
+            </div>
+            
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: Pipes & Redirection - Chain Commands</h2>
+                <p><strong>Pipes (|)</strong> chain commands together. Output of one = input to next.</p>
+                <div class="code-block">
+ls | grep test               # List files, filter for "test"<br>
+ps aux | grep ssh            # Find SSH processes<br>
+cat file.txt | wc -l         # Count lines in file<br>
+netstat -an | grep LISTEN    # Find listening ports
+                </div>
+                <div class="analogy-box">
+                    <strong>🔗 Pipeline Analogy:</strong> Like factory assembly line. Output flows to next station. Each station adds value!
+                </div>
+            </div>
+            
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: Sudo - Run Commands as Root</h2>
+                <p><strong>sudo</strong> lets regular users run commands with root privileges temporarily.</p>
+                <div class="code-block">
+sudo apt install package     # Install as root<br>
+sudo systemctl restart ssh   # Restart service as root<br>
+sudo -i                      # Open root shell
+                </div>
+                <div class="analogy-box">
+                    <strong>⚠️ Power Analogy:</strong> sudo = Borrow the key to the kingdom for one task. Don't abuse it or you get locked out!
+                </div>
+            </div>
+            
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Bash Scripting - Automate Everything</h2>
+                <p>Write <strong>bash scripts</strong> to automate hacking tasks!</p>
+                <div class="code-block">
+#!/bin/bash<br>
+# Simple nmap scan script<br>
+target=$1<br>
+echo "Scanning $target..."<br>
+nmap -sV $target > results.txt<br>
+echo "Scan complete!"
+                </div>
+                <div class="example-box">
+                    <strong>💡 Power:</strong> Write a script to scan 1000 targets automatically. That's power!
+                </div>
+            </div>
+            
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Summary & Key Takeaways</h2>
+                <div class="key-takeaway">
+                    ✅ Linux gives you POWER and CONTROL that Windows doesn't
+                </div>
+                <div class="key-takeaway">
+                    ✅ Terminal commands are faster and more powerful than GUI
+                </div>
+                <div class="key-takeaway">
+                    ✅ Root user has unlimited power - protecting it is critical
+                </div>
+                <div class="key-takeaway">
+                    ✅ nmap is your reconnaissance tool - find open ports first
+                </div>
+                <div class="key-takeaway">
+                    ✅ Permissions control security - understand who can access what
+                </div>
+                <div class="key-takeaway">
+                    ✅ Bash scripts automate attacks and reconnaissance
+                </div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Week 1 Complete! Next week: Networking, Cryptography & Real Hacking!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 4: Virtualization - Safe Hacking Labs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ddd;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 1.1em;
+        }
+        
+        .slideshow-container {
+            position: relative;
+            background: #0f3460;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 40px;
+            text-align: left;
+            min-height: 600px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide h2 {
+            color: #00d4ff;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #00d4ff;
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            color: #ff006e;
+            font-size: 1.5em;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+        
+        .slide ul {
+            margin-left: 30px;
+        }
+        
+        .slide li {
+            margin-bottom: 10px;
+        }
+        
+        .diagram {
+            text-align: center;
+            margin: 30px 0;
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        .analogy-box {
+            background: #1a1a2e;
+            border-left: 5px solid #ff006e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .analogy-box strong {
+            color: #ff006e;
+        }
+        
+        .example-box {
+            background: #1a1a2e;
+            border-left: 5px solid #00d4ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example-box strong {
+            color: #00d4ff;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #16213e;
+            border-radius: 10px;
+        }
+        
+        button {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #ff006e;
+            color: white;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .slide-counter {
+            color: #00d4ff;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #ff006e);
+            transition: width 0.3s ease;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #ff006e;
+            margin-left: 10px;
+        }
+        
+        .key-takeaway {
+            background: #ff006e;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .animated-circle {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; r: 30; }
+            50% { opacity: 0.7; r: 35; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <h1>🔐 Day 4: Virtualization</h1>
+            <p>Setting Up Safe Hacking Labs - Virtual Machines Explained</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Welcome - Virtual Machines</h2>
+                <p>Before we practice hacking, we need a safe place to do it! That's where <strong>virtual machines</strong> come in.</p>
+                <div class="analogy-box">
+                    <strong>🎮 Game Analogy:</strong> A virtual machine is like playing a video game. You can crash the game, die, blow things up—none of it affects your real computer!
+                </div>
+                <p>Today, we'll learn:</p>
+                <ul>
+                    <li>What virtual machines are</li>
+                    <li>How they work</li>
+                    <li>Popular VM software (VirtualBox, VMware)</li>
+                    <li>How to set up safe hacking labs</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: What is a Virtual Machine?</h2>
+                <p>A <strong>virtual machine (VM)</strong> is a computer inside a computer. It's completely separate and isolated.</p>
+                <h3>Key Concept:</h3>
+                <ul>
+                    <li>Your real computer = <strong>Host</strong></li>
+                    <li>Fake computer inside = <strong>Guest</strong></li>
+                    <li>Guest runs its own operating system</li>
+                    <li>Guest is sandboxed (isolated)</li>
+                </ul>
+                <div class="diagram">
+                    <svg width="300" height="200" viewBox="0 0 300 200">
+                        <!-- Host computer -->
+                        <rect x="10" y="10" width="280" height="180" fill="#1a1a2e" stroke="#00d4ff" stroke-width="3" rx="10"/>
+                        <text x="150" y="35" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">HOST (Your Real Computer)</text>
+                        
+                        <!-- Guest VM 1 -->
+                        <rect x="25" y="50" width="120" height="130" fill="#0f3460" stroke="#ff006e" stroke-width="2" rx="5"/>
+                        <text x="85" y="75" text-anchor="middle" fill="#ff006e" font-size="12" font-weight="bold">GUEST VM 1</text>
+                        <text x="85" y="95" text-anchor="middle" fill="#ddd" font-size="10">Linux</text>
+                        <text x="85" y="110" text-anchor="middle" fill="#ddd" font-size="10">Isolated & Safe</text>
+                        
+                        <!-- Guest VM 2 -->
+                        <rect x="155" y="50" width="120" height="130" fill="#0f3460" stroke="#00d4ff" stroke-width="2" rx="5"/>
+                        <text x="215" y="75" text-anchor="middle" fill="#00d4ff" font-size="12" font-weight="bold">GUEST VM 2</text>
+                        <text x="215" y="95" text-anchor="middle" fill="#ddd" font-size="10">Windows</text>
+                        <text x="215" y="110" text-anchor="middle" fill="#ddd" font-size="10">Isolated & Safe</text>
+                    </svg>
+                </div>
+                <p><strong>Why it matters:</strong> You can test malware, crash systems, or hack—all safely!</p>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: How Virtual Machines Work</h2>
+                <p>A hypervisor is software that manages virtual machines.</p>
+                <h3>Two Types of Hypervisors:</h3>
+                <ul>
+                    <li><strong>Type 1:</strong> Runs directly on hardware (servers)</li>
+                    <li><strong>Type 2:</strong> Runs on top of OS (your laptop)</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🏗️ Building Manager Analogy:</strong> A hypervisor is like a building manager. It allocates CPU, RAM, and disk space to each tenant (VM) fairly. Each tenant can't access other tenants' spaces!
+                </div>
+                <div class="example-box">
+                    <strong>💡 Real Example:</strong> VirtualBox (Type 2) - You run it on Windows, then create a Linux VM inside. That Linux VM thinks it's a real computer!
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: Resource Allocation</h2>
+                <p>When you create a VM, you decide how many resources it gets:</p>
+                <h3>Allocated Resources:</h3>
+                <ul>
+                    <li><strong>CPU Cores:</strong> How many processor cores (usually 2-4)</li>
+                    <li><strong>RAM:</strong> Memory (usually 2-8 GB)</li>
+                    <li><strong>Disk Space:</strong> Storage (usually 20-100 GB)</li>
+                    <li><strong>Network:</strong> Internet bandwidth</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🎯 Real Setup:</strong> Your host has 16GB RAM. You give one VM 4GB, another VM 4GB, rest for host. All VMs share without interfering!
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: Snapshots - Time Travel!</h2>
+                <p><strong>Snapshots</strong> are like save points in a video game. You can "go back in time"!</p>
+                <h3>How Snapshots Work:</h3>
+                <ul>
+                    <li>Take a snapshot before testing something risky</li>
+                    <li>If something breaks, restore the snapshot</li>
+                    <li>Back to the exact state when you saved</li>
+                    <li>Perfect for hacking practice!</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>⏮️ Video Game Analogy:</strong> You save before a boss fight. If you die, you reload. Same here—test malware, it breaks system, restore snapshot. Good as new!
+                </div>
+            </div>
+            
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: Isolation - The Safety Net</h2>
+                <p>Virtual machines are <strong>isolated</strong>—malware in one VM can't affect others.</p>
+                <h3>Isolation Benefits:</h3>
+                <ul>
+                    <li>VM1 gets hacked = VM2 is safe</li>
+                    <li>VM1 crashes = VM2 keeps running</li>
+                    <li>Test malware without risk</li>
+                    <li>Completely contained environment</li>
+                </ul>
+                <div class="key-takeaway">
+                    This is why security researchers use VMs to study malware!
+                </div>
+            </div>
+            
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: VirtualBox - Popular VM Software</h2>
+                <p><strong>VirtualBox</strong> is free, popular, and perfect for beginners.</p>
+                <h3>VirtualBox Features:</h3>
+                <ul>
+                    <li>Free and open-source</li>
+                    <li>Works on Windows, Mac, Linux</li>
+                    <li>Create unlimited VMs</li>
+                    <li>Easy snapshots and cloning</li>
+                    <li>Good networking options</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💻 Download:</strong> Download from virtualbox.org. It's completely free!
+                </div>
+            </div>
+            
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: VMware - Professional VMs</h2>
+                <p><strong>VMware</strong> is more professional and powerful than VirtualBox.</p>
+                <h3>VMware Options:</h3>
+                <ul>
+                    <li><strong>VMware Workstation Pro:</strong> Advanced features ($200)</li>
+                    <li><strong>VMware Workstation Player:</strong> Free version (limited)</li>
+                    <li><strong>VMware ESXi:</strong> Enterprise server virtualization</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🚗 Car Analogy:</strong> VirtualBox = Honda Civic (reliable, free), VMware = Ferrari (professional, expensive, faster)
+                </div>
+            </div>
+            
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: Operating Systems for VMs</h2>
+                <p>You can install any OS in a VM. Popular choices for hacking:</p>
+                <h3>Popular OS for Hacking Labs:</h3>
+                <ul>
+                    <li><strong>Kali Linux:</strong> Pre-loaded hacking tools (best for beginners!)</li>
+                    <li><strong>Ubuntu:</strong> User-friendly Linux</li>
+                    <li><strong>Windows Server:</strong> Target for practice attacks</li>
+                    <li><strong>Metasploitable:</strong> Intentionally vulnerable for practice</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🎯 Best Setup:</strong> Kali Linux as attacker VM, Windows/Linux as victim VM. Practice hacking safely!
+                </div>
+            </div>
+            
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: Setting Up Your First Hacking Lab</h2>
+                <p>Here's how to create your practice environment:</p>
+                <h3>5-Step Setup:</h3>
+                <ul>
+                    <li><strong>Step 1:</strong> Install VirtualBox</li>
+                    <li><strong>Step 2:</strong> Download Kali Linux ISO</li>
+                    <li><strong>Step 3:</strong> Create new VM</li>
+                    <li><strong>Step 4:</strong> Install Kali in the VM</li>
+                    <li><strong>Step 5:</strong> Create snapshot before experiments</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: Network Configuration</h2>
+                <p>VMs need network settings to communicate with other VMs and internet.</p>
+                <h3>Network Modes:</h3>
+                <ul>
+                    <li><strong>Bridged:</strong> VM joins your real network (same as your host)</li>
+                    <li><strong>NAT:</strong> VM hides behind host (safer, like firewall)</li>
+                    <li><strong>Internal:</strong> Only talks to other VMs (most isolated)</li>
+                    <li><strong>Host-Only:</strong> Talks to host and other VMs only</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🏠 House Analogy:</strong> Bridged = Guest gets own room visible from street. NAT = Guest hidden behind locked door. Internal = Rooms only talk to each other.
+                </div>
+            </div>
+            
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: Attacker-Victim Network Setup</h2>
+                <p>To practice hacking, create 2 VMs on internal network:</p>
+                <h3>Lab Setup:</h3>
+                <ul>
+                    <li><strong>VM1 (Attacker):</strong> Kali Linux - Tools to attack</li>
+                    <li><strong>VM2 (Victim):</strong> Windows/Linux - Target to attack</li>
+                    <li><strong>Network:</strong> Internal only (completely isolated from internet!)</li>
+                    <li><strong>Risk:</strong> Zero risk - completely contained</li>
+                </ul>
+                <div class="key-takeaway">
+                    This is 100% legal because both machines are yours and completely isolated!
+                </div>
+            </div>
+            
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: Kali Linux - The Hacker's Toolkit</h2>
+                <p><strong>Kali Linux</strong> comes pre-loaded with 600+ hacking tools.</p>
+                <h3>Popular Kali Tools:</h3>
+                <ul>
+                    <li><strong>Nmap:</strong> Port scanning</li>
+                    <li><strong>Wireshark:</strong> Network sniffing</li>
+                    <li><strong>Metasploit:</strong> Exploit framework</li>
+                    <li><strong>Burp Suite:</strong> Web vulnerability scanner</li>
+                    <li><strong>John the Ripper:</strong> Password cracking</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💡 Why Kali?</strong> Instead of installing 100 tools separately, Kali has them all pre-installed. Perfect for learning!
+                </div>
+            </div>
+            
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: Metasploitable - Vulnerable Practice Target</h2>
+                <p><strong>Metasploitable</strong> is an intentionally vulnerable Linux for practice attacks.</p>
+                <h3>Why Use Metasploitable?</h3>
+                <ul>
+                    <li>Built with common vulnerabilities on purpose</li>
+                    <li>Perfect for practicing attacks</li>
+                    <li>You WILL find exploits easily</li>
+                    <li>Learn by doing, not just reading</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🎯 Practice Range Analogy:</strong> Metasploitable is like a shooting range with targets already set up. Perfect for practicing with zero risk!
+                </div>
+            </div>
+            
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Cloning VMs - Duplicate Perfection</h2>
+                <p>Instead of creating VMs from scratch, you can <strong>clone</strong> them!</p>
+                <h3>Cloning Benefits:</h3>
+                <ul>
+                    <li>Duplicate a fully configured VM instantly</li>
+                    <li>Don't need to reinstall OS</li>
+                    <li>All settings already configured</li>
+                    <li>Perfect for quick testing</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💡 Workflow:</strong> Set up Kali perfectly → Clone it → Test with Clone → Original always clean and ready!
+                </div>
+            </div>
+            
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Backup Your Work</h2>
+                <p>Always backup important VMs!</p>
+                <h3>Backup Methods:</h3>
+                <ul>
+                    <li><strong>Snapshots:</strong> Quick saves (fast)</li>
+                    <li><strong>Clones:</strong> Complete copies (thorough)</li>
+                    <li><strong>Export:</strong> Save VM to file (portable)</li>
+                    <li><strong>External Drive:</strong> Copy to USB (disaster recovery)</li>
+                </ul>
+                <p><strong>Best Practice:</strong> Before any major change, take a snapshot!</p>
+            </div>
+            
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: Shared Folders & Files</h2>
+                <p>Transfer files between host and VMs easily:</p>
+                <h3>File Transfer Methods:</h3>
+                <ul>
+                    <li><strong>Shared Folders:</strong> Drag-drop between VMs and host</li>
+                    <li><strong>USB Devices:</strong> Attach USB to VM</li>
+                    <li><strong>Network Share:</strong> Copy via network</li>
+                    <li><strong>Virtual CD/DVD:</strong> Mount ISO files</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: Performance Tips</h2>
+                <p>Make your VMs run faster and smoother:</p>
+                <h3>Performance Optimization:</h3>
+                <ul>
+                    <li>Give VMs enough RAM (minimum 4GB, better 8GB)</li>
+                    <li>Use SSD storage (much faster than HDD)</li>
+                    <li>Enable 3D acceleration if available</li>
+                    <li>Disable unnecessary features</li>
+                    <li>Close other apps while running VMs</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Security Best Practices</h2>
+                <p>Even in VMs, follow security practices:</p>
+                <h3>VM Security:</h3>
+                <ul>
+                    <li><strong>Keep Isolated:</strong> Don't connect vulnerable VMs to internet</li>
+                    <li><strong>Use Strong Passwords:</strong> Even if isolated</li>
+                    <li><strong>Update Tools:</strong> Keep Kali and tools updated</li>
+                    <li><strong>Monitor Traffic:</strong> Watch what VMs are doing</li>
+                    <li><strong>Never Run Malware Outside Lab:</strong> Keep experiments contained!</li>
+                </ul>
+                <div class="key-takeaway">
+                    VMs are safe, but treat them like a laboratory. Don't be careless!
+                </div>
+            </div>
+            
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Summary & Key Takeaways</h2>
+                <div class="key-takeaway">
+                    ✅ Virtual machines are computers inside computers, completely isolated
+                </div>
+                <div class="key-takeaway">
+                    ✅ Snapshots let you save and restore states like video game saves
+                </div>
+                <div class="key-takeaway">
+                    ✅ VirtualBox is free; VMware is professional but paid
+                </div>
+                <div class="key-takeaway">
+                    ✅ Kali Linux has 600+ hacking tools pre-installed
+                </div>
+                <div class="key-takeaway">
+                    ✅ Create internal-only networks for 100% safe hacking practice
+                </div>
+                <div class="key-takeaway">
+                    ✅ You can now set up your own secure hacking lab!
+                </div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Ready for Day 5? We'll dive into Linux—the hacker's favorite OS!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

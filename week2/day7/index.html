@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 7: Cryptography 101 - Theory</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; min-height: 100vh; padding: 20px; color: #ddd; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #00d4ff; font-size: 2.5em; margin-bottom: 10px; }
+        .header p { color: #aaa; font-size: 1.1em; }
+        .badge { display: inline-block; background: #00d4ff; color: #1a1a2e; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .slideshow-container { position: relative; background: #0f3460; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2); margin-bottom: 30px; }
+        .slide { display: none; padding: 60px 40px; text-align: left; min-height: 500px; animation: fadeIn 0.5s; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .slide h2 { color: #00d4ff; font-size: 2em; margin-bottom: 20px; border-bottom: 3px solid #00d4ff; padding-bottom: 15px; }
+        .slide h3 { color: #ff006e; font-size: 1.5em; margin-top: 20px; margin-bottom: 15px; }
+        .slide p, .slide li { font-size: 1.1em; line-height: 1.8; margin-bottom: 15px; color: #e0e0e0; }
+        .slide ul, .slide ol { margin-left: 30px; }
+        .slide li { margin-bottom: 10px; }
+        .analogy-box { background: #1a1a2e; border-left: 5px solid #ff006e; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .analogy-box strong { color: #ff006e; }
+        .example-box { background: #1a1a2e; border-left: 5px solid #00d4ff; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .example-box strong { color: #00d4ff; }
+        .key-takeaway { background: #ff006e; color: white; padding: 20px; border-radius: 5px; margin: 20px 0; font-weight: bold; }
+        .code-block { background: #000; color: #0f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; margin: 15px 0; overflow-x: auto; }
+        .diagram-box { background: #16213e; border: 2px solid #00d4ff; padding: 20px; border-radius: 10px; margin: 15px 0; text-align: center; }
+        .controls { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #16213e; border-radius: 10px; }
+        button { background: #00d4ff; color: #1a1a2e; border: none; padding: 12px 25px; font-size: 1em; border-radius: 5px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; }
+        button:hover { background: #ff006e; color: white; }
+        button:disabled { background: #666; cursor: not-allowed; opacity: 0.5; }
+        .slide-counter { color: #00d4ff; font-size: 1.1em; font-weight: bold; }
+        .progress-bar { width: 100%; height: 5px; background: #333; border-radius: 5px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #ff006e); transition: width 0.3s ease; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #00d4ff; text-decoration: none; font-size: 1em; transition: all 0.3s ease; }
+        .back-link:hover { color: #ff006e; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <span class="badge">THEORY</span>
+            <h1>🔐 Day 7: Cryptography 101</h1>
+            <p>The Art of Secret Messages — Protecting Data with Mathematics</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Welcome — Secret Messages</h2>
+                <p>Cryptography is the science of keeping information secret. It's been used for thousands of years — from ancient Rome to modern banking.</p>
+                <div class="analogy-box">
+                    <strong>🎯 Why This Matters:</strong> Every time you log into a website, send a message on WhatsApp, or make an online payment — cryptography is protecting you. Without it, the internet would be unusable.
+                </div>
+                <p>Today we'll learn how encryption works, why some methods are broken, and how modern systems keep your data safe.</p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: History of Encryption</h2>
+                <h3>Ancient Times:</h3>
+                <ul>
+                    <li><strong>1900 BC:</strong> Egyptian scribes used non-standard hieroglyphs</li>
+                    <li><strong>500 BC:</strong> Spartans used the Scytale — a rod-based cipher</li>
+                    <li><strong>50 BC:</strong> Julius Caesar invented the Caesar Cipher</li>
+                </ul>
+                <h3>Modern Era:</h3>
+                <ul>
+                    <li><strong>WWII:</strong> Enigma machine — cracked by Alan Turing at Bletchley Park</li>
+                    <li><strong>1976:</strong> Diffie-Hellman key exchange invented</li>
+                    <li><strong>1977:</strong> RSA algorithm published — revolutionized cryptography</li>
+                    <li><strong>Today:</strong> AES-256, TLS 1.3, quantum-resistant algorithms</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💡 Fun Fact:</strong> Breaking the Enigma code shortened WWII by an estimated 2 years, saving millions of lives.
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: Caesar Cipher — The Simplest Encryption</h2>
+                <p>The <strong>Caesar Cipher</strong> shifts each letter by a fixed number of positions in the alphabet.</p>
+                <div class="code-block">
+Key = 3 (shift right by 3)
+Plain:  A B C D E F G H I J K L M
+Cipher: D E F G H I J K L M N O P
+
+"HELLO" → "KHOOR"
+"ATTACK AT DAWN" → "DWWDFN DW GDZQ"
+                </div>
+                <h3>Why It's Broken:</h3>
+                <ul>
+                    <li>Only 25 possible keys — brute force in seconds</li>
+                    <li>Frequency analysis: 'E' is the most common English letter — find the most common cipher letter and you've found the key</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🔓 Lesson:</strong> Simple substitution is never enough. Modern encryption uses mathematical complexity, not secrecy of the method.
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: Symmetric Encryption (Same Key)</h2>
+                <p><strong>Symmetric encryption</strong> uses the same key for both encryption and decryption.</p>
+                <div class="diagram-box">
+                    <svg width="500" height="100" viewBox="0 0 500 100">
+                        <rect x="10" y="30" width="100" height="40" rx="5" fill="#00d4ff"/>
+                        <text x="60" y="55" fill="#1a1a2e" text-anchor="middle" font-size="14" font-weight="bold">Plaintext</text>
+                        <text x="170" y="55" fill="#ff006e" text-anchor="middle" font-size="24">🔑</text>
+                        <text x="170" y="80" fill="#aaa" text-anchor="middle" font-size="11">Same Key</text>
+                        <rect x="220" y="30" width="100" height="40" rx="5" fill="#ff006e"/>
+                        <text x="270" y="55" fill="white" text-anchor="middle" font-size="14" font-weight="bold">Ciphertext</text>
+                        <text x="370" y="55" fill="#ff006e" text-anchor="middle" font-size="24">🔑</text>
+                        <text x="370" y="80" fill="#aaa" text-anchor="middle" font-size="11">Same Key</text>
+                        <rect x="410" y="30" width="100" height="40" rx="5" fill="#00d4ff"/>
+                        <text x="460" y="55" fill="#1a1a2e" text-anchor="middle" font-size="14" font-weight="bold">Plaintext</text>
+                    </svg>
+                </div>
+                <h3>Common Algorithms:</h3>
+                <ul>
+                    <li><strong>AES (Advanced Encryption Standard):</strong> Gold standard. Used by governments, banks, VPNs. AES-256 is virtually unbreakable.</li>
+                    <li><strong>DES / 3DES:</strong> Older, now considered weak. DES uses only a 56-bit key.</li>
+                    <li><strong>ChaCha20:</strong> Fast, used in mobile and TLS 1.3</li>
+                </ul>
+                <div class="key-takeaway">
+                    Problem: How do you securely share the key? If the key is intercepted, all communication is compromised. This is called the Key Exchange Problem.
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: Asymmetric Encryption (Public/Private Keys)</h2>
+                <p><strong>Asymmetric encryption</strong> uses two different but mathematically related keys.</p>
+                <h3>How It Works:</h3>
+                <ul>
+                    <li><strong>Public Key:</strong> Shared with everyone. Used to encrypt data.</li>
+                    <li><strong>Private Key:</strong> Kept secret. Used to decrypt data.</li>
+                    <li>Data encrypted with the public key can ONLY be decrypted with the private key</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📬 Mailbox Analogy:</strong> A mailbox has a slot (public key) — anyone can drop a letter in. But only the owner has the key (private key) to open and read the letters inside.
+                </div>
+                <h3>Common Algorithms:</h3>
+                <ul>
+                    <li><strong>RSA:</strong> Most widely used. Based on difficulty of factoring large primes.</li>
+                    <li><strong>ECC (Elliptic Curve):</strong> Smaller keys, same security. Used in Bitcoin, TLS.</li>
+                </ul>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: Hash Functions</h2>
+                <p>A <strong>hash function</strong> converts any input into a fixed-size string of characters. It's a one-way function — you can't reverse it.</p>
+                <h3>Properties of a Good Hash:</h3>
+                <ul>
+                    <li><strong>Deterministic:</strong> Same input always gives the same output</li>
+                    <li><strong>Fixed length:</strong> Output is always the same size regardless of input</li>
+                    <li><strong>Avalanche effect:</strong> Tiny change in input = completely different hash</li>
+                    <li><strong>One-way:</strong> Cannot reverse a hash to find the original input</li>
+                    <li><strong>Collision-resistant:</strong> Extremely unlikely two different inputs produce the same hash</li>
+                </ul>
+                <div class="code-block">
+Input: "Hello"     → 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c
+Input: "Hello!"    → 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1f
+Input: "hello"     → aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d
+(Completely different outputs for small changes!)
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: MD5 — Broken but Still Around</h2>
+                <p><strong>MD5 (Message-Digest Algorithm 5)</strong> produces a 128-bit hash (32 hex characters).</p>
+                <div class="code-block">
+MD5("password")  = 5f4dcc3b5aa765d61d8327deb882cf99
+MD5("Password")  = dc647eb65e6711e155375218212b3964
+                </div>
+                <h3>Why MD5 is Broken:</h3>
+                <ul>
+                    <li><strong>Collision attacks:</strong> Researchers can create two different files with the same MD5 hash</li>
+                    <li><strong>Speed:</strong> MD5 is too fast — modern GPUs can compute billions of hashes per second</li>
+                    <li><strong>Rainbow tables:</strong> Pre-computed tables map common passwords to their MD5 hashes</li>
+                </ul>
+                <div class="key-takeaway">
+                    ⚠️ NEVER use MD5 for password storage or security-critical applications. It's still used for file integrity checks (checksums), but that's it.
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: SHA-256 — The Industry Standard</h2>
+                <p><strong>SHA-256</strong> (Secure Hash Algorithm) produces a 256-bit hash (64 hex characters).</p>
+                <div class="code-block">
+SHA-256("hello") = 
+2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+                </div>
+                <h3>Key Facts:</h3>
+                <ul>
+                    <li>Part of the SHA-2 family (SHA-224, SHA-256, SHA-384, SHA-512)</li>
+                    <li>Used in Bitcoin mining, SSL certificates, digital signatures</li>
+                    <li>No known collisions — considered cryptographically secure</li>
+                    <li>Still too fast for password hashing (use bcrypt/argon2 instead)</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⛏️ Bitcoin:</strong> Mining is literally the process of finding a SHA-256 hash that starts with a certain number of zeros. This requires billions of guesses per second.
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: The Key Exchange Problem</h2>
+                <p>The fundamental challenge: <strong>How do two people agree on a secret key over an insecure channel?</strong></p>
+                <div class="analogy-box">
+                    <strong>🤔 The Dilemma:</strong> Imagine you want to send a locked box to a friend, but you can't meet in person. If you send the key through the mail, anyone could copy it. If you don't send the key, your friend can't open the box.
+                </div>
+                <h3>Failed Solutions:</h3>
+                <ul>
+                    <li>Sending the key in plaintext — attacker intercepts it</li>
+                    <li>Pre-sharing keys — doesn't scale (need N² keys for N people)</li>
+                    <li>Trusted courier — single point of failure</li>
+                </ul>
+                <p>The solution? <strong>Diffie-Hellman key exchange</strong> — solved this in 1976.</p>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: Diffie-Hellman Key Exchange</h2>
+                <p><strong>Diffie-Hellman</strong> allows two parties to establish a shared secret over a public channel without ever transmitting the secret itself.</p>
+                <h3>How It Works (Simplified):</h3>
+                <ol>
+                    <li>Alice and Bob agree on public numbers: prime <strong>p</strong> and generator <strong>g</strong></li>
+                    <li>Alice picks secret <strong>a</strong>, computes <strong>A = g^a mod p</strong>, sends A to Bob</li>
+                    <li>Bob picks secret <strong>b</strong>, computes <strong>B = g^b mod p</strong>, sends B to Alice</li>
+                    <li>Alice computes: <strong>s = B^a mod p</strong></li>
+                    <li>Bob computes: <strong>s = A^b mod p</strong></li>
+                    <li>Both get the same shared secret <strong>s</strong>!</li>
+                </ol>
+                <div class="analogy-box">
+                    <strong>🎨 Paint Mixing Analogy:</strong> Alice and Bob each pick a secret color. They mix it with a shared public color and exchange the mixtures. Each then adds their secret color to the other's mixture. Both end up with the same final color — but an eavesdropper can't figure it out because unmixing paint is hard!
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: RSA Algorithm</h2>
+                <p><strong>RSA</strong> (Rivest-Shamir-Adleman) is the most widely used asymmetric encryption algorithm.</p>
+                <h3>How RSA Works (Simplified):</h3>
+                <ol>
+                    <li>Choose two large prime numbers: <strong>p</strong> and <strong>q</strong></li>
+                    <li>Compute <strong>n = p × q</strong> (this becomes part of the public key)</li>
+                    <li>Compute Euler's totient: <strong>φ(n) = (p-1)(q-1)</strong></li>
+                    <li>Choose public exponent <strong>e</strong> (commonly 65537)</li>
+                    <li>Compute private exponent <strong>d</strong> such that <strong>e × d ≡ 1 (mod φ(n))</strong></li>
+                </ol>
+                <div class="key-takeaway">
+                    RSA's security relies on the fact that factoring the product of two large primes is computationally infeasible. Modern RSA uses 2048-bit or 4096-bit keys.
+                </div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: SSL/TLS — HTTPS</h2>
+                <p><strong>TLS (Transport Layer Security)</strong> is the protocol that puts the "S" in HTTPS. It encrypts all data between your browser and a website.</p>
+                <h3>TLS Handshake (Simplified):</h3>
+                <ol>
+                    <li><strong>Client Hello:</strong> Browser sends supported cipher suites and TLS version</li>
+                    <li><strong>Server Hello:</strong> Server picks a cipher suite and sends its certificate</li>
+                    <li><strong>Key Exchange:</strong> Uses Diffie-Hellman or RSA to establish a shared secret</li>
+                    <li><strong>Symmetric Encryption Begins:</strong> Both sides use AES with the shared key</li>
+                </ol>
+                <div class="example-box">
+                    <strong>🔒 Why Both?</strong> Asymmetric encryption (RSA) is slow — used only to exchange the key. Symmetric encryption (AES) is fast — used for the actual data transfer. TLS combines both!
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: Certificate Authorities (CAs)</h2>
+                <p>A <strong>Certificate Authority</strong> is a trusted organization that verifies website identities and issues digital certificates.</p>
+                <h3>The Trust Chain:</h3>
+                <ul>
+                    <li><strong>Root CA:</strong> The ultimate authority (e.g., DigiCert, Let's Encrypt)</li>
+                    <li><strong>Intermediate CA:</strong> Delegated trust from Root CA</li>
+                    <li><strong>Server Certificate:</strong> Proves "google.com" is really Google</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🪪 Analogy:</strong> A CA is like a passport office. Your passport (certificate) proves who you are. Banks and airports (browsers) trust the passport office, so they trust your passport.
+                </div>
+                <div class="example-box">
+                    <strong>⚠️ Risk:</strong> If a CA is compromised, attackers can issue fake certificates for any website. This happened with DigiNotar in 2011 — they were shut down.
+                </div>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: Passwords vs Hashing</h2>
+                <p>Websites should <strong>NEVER</strong> store your actual password. Instead, they store a hash of it.</p>
+                <h3>Login Process:</h3>
+                <ol>
+                    <li>You type your password: <code>MyP@ssw0rd</code></li>
+                    <li>Server hashes it: <code>hash("MyP@ssw0rd") → a1b2c3d4...</code></li>
+                    <li>Server compares the hash with the stored hash</li>
+                    <li>If they match → you're in. If not → access denied.</li>
+                </ol>
+                <div class="key-takeaway">
+                    Even if a database is stolen, attackers only get hashes — not passwords. BUT if the hash algorithm is weak (MD5) or passwords are simple, attackers can crack them.
+                </div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Rainbow Tables</h2>
+                <p>A <strong>rainbow table</strong> is a pre-computed lookup table mapping plaintext passwords to their hashes.</p>
+                <div class="code-block">
+Rainbow Table Example:
+"password"    → 5f4dcc3b5aa765d61d8327deb882cf99
+"123456"      → e10adc3949ba59abbe56e057f20f883e
+"admin"       → 21232f297a57a5a743894a0e4a801fc3
+"letmein"     → 0d107d09f5bbe40cade3de5c71e9e9b7
+                </div>
+                <h3>How Attackers Use Them:</h3>
+                <ul>
+                    <li>Steal a database of password hashes</li>
+                    <li>Look up each hash in the rainbow table</li>
+                    <li>Instantly find the original password — no cracking needed</li>
+                </ul>
+                <div class="example-box">
+                    <strong>📊 Scale:</strong> Rainbow tables for all 8-character alphanumeric passwords can be ~460 GB. Attackers trade storage space for cracking speed.
+                </div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Salting Passwords</h2>
+                <p>A <strong>salt</strong> is a random string added to the password before hashing, making rainbow tables useless.</p>
+                <div class="code-block">
+Without salt:
+hash("password")        → 5f4dcc3b...  (same for everyone)
+
+With salt:
+hash("password" + "x7Kp9") → 8a3f2b1e... (unique)
+hash("password" + "mR4qZ") → c9d1e7a3... (different!)
+                </div>
+                <h3>Why Salting Works:</h3>
+                <ul>
+                    <li>Every user gets a unique salt (stored alongside the hash)</li>
+                    <li>Same password → different hash for each user</li>
+                    <li>Attacker must crack each hash individually — can't use pre-computed tables</li>
+                    <li>Even if two users have the password "password", their hashes differ</li>
+                </ul>
+            </div>
+
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: Bcrypt & Argon2</h2>
+                <p>Modern password hashing algorithms are designed to be <strong>intentionally slow</strong>.</p>
+                <h3>Bcrypt:</h3>
+                <ul>
+                    <li>Built-in salt generation</li>
+                    <li>Configurable "cost factor" — controls how slow it is</li>
+                    <li>A GPU can compute billions of MD5 hashes/sec but only thousands of bcrypt hashes/sec</li>
+                </ul>
+                <h3>Argon2 (Winner of Password Hashing Competition 2015):</h3>
+                <ul>
+                    <li>Memory-hard — requires lots of RAM, not just CPU</li>
+                    <li>Resistant to GPU and ASIC attacks</li>
+                    <li>Three variants: Argon2d (GPU-resistant), Argon2i (side-channel resistant), Argon2id (hybrid)</li>
+                </ul>
+                <div class="key-takeaway">
+                    If you're building an application, always use bcrypt or Argon2id for password storage. Never SHA-256, never MD5.
+                </div>
+            </div>
+
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: Digital Signatures</h2>
+                <p>A <strong>digital signature</strong> proves that a message was sent by a specific person and hasn't been tampered with.</p>
+                <h3>How It Works:</h3>
+                <ol>
+                    <li>Sender hashes the message: <code>hash(message) → digest</code></li>
+                    <li>Sender encrypts the digest with their <strong>private key</strong> → signature</li>
+                    <li>Sender sends the message + signature</li>
+                    <li>Receiver decrypts the signature with sender's <strong>public key</strong> → digest</li>
+                    <li>Receiver hashes the message independently and compares</li>
+                    <li>If digests match → message is authentic and unmodified</li>
+                </ol>
+                <div class="example-box">
+                    <strong>✍️ Real Uses:</strong> Software updates (verify the update is from the real vendor), email signing (S/MIME, PGP), code signing, legal documents, blockchain transactions.
+                </div>
+            </div>
+
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Blockchain Introduction</h2>
+                <p>A <strong>blockchain</strong> is a chain of blocks where each block contains data and a hash of the previous block — making tampering detectable.</p>
+                <h3>Cryptography in Blockchain:</h3>
+                <ul>
+                    <li><strong>SHA-256 Hashing:</strong> Each block's hash depends on its content + previous block's hash</li>
+                    <li><strong>Digital Signatures:</strong> Transactions are signed with private keys</li>
+                    <li><strong>Public/Private Keys:</strong> Your wallet address is derived from your public key</li>
+                    <li><strong>Proof of Work:</strong> Miners must find a hash with specific properties (computationally expensive)</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📖 Analogy:</strong> A blockchain is like a public ledger written in ink. Everyone can read it, entries reference previous entries, and you can't erase anything without everyone noticing.
+                </div>
+            </div>
+
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Summary & Real Applications</h2>
+                <div class="key-takeaway">✅ Symmetric (AES) = fast, same key. Asymmetric (RSA) = slow, key pair. TLS uses both.</div>
+                <div class="key-takeaway">✅ Hash functions are one-way: MD5 is broken, SHA-256 is strong, bcrypt/Argon2 for passwords</div>
+                <div class="key-takeaway">✅ Salting defeats rainbow tables. Slow hashing defeats brute force.</div>
+                <div class="key-takeaway">✅ Digital signatures prove authenticity. CAs prove website identity.</div>
+                <div class="key-takeaway">✅ Diffie-Hellman solved the key exchange problem — the foundation of modern secure communication</div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Next: Day 8 covers Vulnerabilities & Defense Mechanisms — how systems break and how we protect them!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            document.getElementById('progressFill').style.width = (currentSlide / totalSlides) * 100 + '%';
+        }
+        function nextSlide() { currentSlide++; showSlide(currentSlide); }
+        function previousSlide() { currentSlide--; showSlide(currentSlide); }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

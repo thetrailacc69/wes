@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3: Hardware & Ports - Opening the Black Box</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ddd;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 1.1em;
+        }
+        
+        .slideshow-container {
+            position: relative;
+            background: #0f3460;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 40px;
+            text-align: left;
+            min-height: 500px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide h2 {
+            color: #00d4ff;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #00d4ff;
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            color: #ff006e;
+            font-size: 1.5em;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+        
+        .slide ul {
+            margin-left: 30px;
+        }
+        
+        .slide li {
+            margin-bottom: 10px;
+        }
+        
+        .analogy-box {
+            background: #1a1a2e;
+            border-left: 5px solid #ff006e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .analogy-box strong {
+            color: #ff006e;
+        }
+        
+        .example-box {
+            background: #1a1a2e;
+            border-left: 5px solid #00d4ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example-box strong {
+            color: #00d4ff;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #16213e;
+            border-radius: 10px;
+        }
+        
+        button {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #ff006e;
+            color: white;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .slide-counter {
+            color: #00d4ff;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #ff006e);
+            transition: width 0.3s ease;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #ff006e;
+            margin-left: 10px;
+        }
+        
+        .key-takeaway {
+            background: #ff006e;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <h1>⚙️ Day 3: Hardware & Ports</h1>
+            <p>Opening the Black Box - CPUs, RAM, Storage & Network Ports</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Welcome - Let's Open the Computer!</h2>
+                <p>Computers seem like magic, but they're just machines! Today, we're going to understand the physical components that make computers work.</p>
+                <div class="analogy-box">
+                    <strong>🏗️ Building Analogy:</strong> A computer is like a building. The CPU is the manager, RAM is the desk space, storage is the filing cabinet, and ports are the doors!
+                </div>
+                <p>Understanding hardware helps us understand security because:</p>
+                <ul>
+                    <li>Hackers target hardware vulnerabilities</li>
+                    <li>Physical access to hardware can compromise security</li>
+                    <li>Ports are ways into a system</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: What is a Computer?</h2>
+                <p>At its core, a computer is a machine that processes information.</p>
+                <h3>Basic Computer Function:</h3>
+                <ul>
+                    <li><strong>Input:</strong> Keyboard, mouse, network connection</li>
+                    <li><strong>Process:</strong> CPU performs calculations and operations</li>
+                    <li><strong>Storage:</strong> Hard drive keeps data when powered off</li>
+                    <li><strong>Output:</strong> Monitor, speakers, network connection</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🧠 Brain Analogy:</strong> CPU is like your brain, RAM is like your short-term memory, storage is like your memories, and ports are like your senses (seeing, hearing, touching)!
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: The CPU - The Brain</h2>
+                <p>The <strong>CPU (Central Processing Unit)</strong> is the most important part. It does all the thinking!</p>
+                <h3>CPU Facts:</h3>
+                <ul>
+                    <li>Executes billions of instructions per second</li>
+                    <li>Measured in GHz (gigahertz) - higher = faster</li>
+                    <li>Intel and AMD are major CPU makers</li>
+                    <li>Modern CPUs have multiple cores (like multiple brains)</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚡ Speed Example:</strong> A 3 GHz CPU executes 3 billion instructions per second. Your brain processes information at much slower speeds!
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: RAM - The Desk Space</h2>
+                <p><strong>RAM (Random Access Memory)</strong> is temporary memory. It's super fast but erases when you turn off the computer.</p>
+                <h3>RAM Features:</h3>
+                <ul>
+                    <li>Measured in GB (8GB, 16GB, 32GB)</li>
+                    <li>Much faster than storage</li>
+                    <li>Everything the CPU is working on lives here</li>
+                    <li>Erased when you power off the computer</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📋 Desk Analogy:</strong> RAM is like a desk where you work. Files you're actively using sit on the desk. When you turn off your desk lamp, everything on it disappears (but your filing cabinet still has backup copies)!
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: Storage - The Filing Cabinet</h2>
+                <p><strong>Storage</strong> (hard drive or SSD) keeps data permanently, even when powered off.</p>
+                <h3>Storage Types:</h3>
+                <ul>
+                    <li><strong>SSD (Solid State Drive):</strong> Modern, fast, no moving parts</li>
+                    <li><strong>HDD (Hard Disk Drive):</strong> Older, slower, uses spinning disks</li>
+                    <li>Measured in GB or TB (terabytes)</li>
+                    <li>Much slower than RAM but much bigger</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚡ Speed Comparison:</strong> RAM: 10+ GB/second, SSD: 500+ MB/second, HDD: 100+ MB/second. RAM is 100x faster!
+                </div>
+            </div>
+            
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: GPU - The Art Department</h2>
+                <p><strong>GPU (Graphics Processing Unit)</strong> specializes in graphics and math. Think of it as the art department of your computer.</p>
+                <h3>GPU Uses:</h3>
+                <ul>
+                    <li>Rendering video games and 3D graphics</li>
+                    <li>Machine learning and AI calculations</li>
+                    <li>Video editing and animation</li>
+                    <li>Cryptocurrency mining (hackers love this!)</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🎨 Art Department Analogy:</strong> CPU is the manager, GPU is the art team. For simple tasks, the manager handles it. For graphics, the art team takes over!
+                </div>
+            </div>
+            
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: Motherboard - The Highway</h2>
+                <p>The <strong>motherboard</strong> is the main circuit board that connects everything together.</p>
+                <h3>Motherboard Function:</h3>
+                <ul>
+                    <li>Connects CPU, RAM, storage, GPU</li>
+                    <li>Provides power distribution</li>
+                    <li>Contains the BIOS (basic system software)</li>
+                    <li>Manages device communication</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🛣️ Highway System:</strong> The motherboard is like a highway system that lets cars (data) travel between different towns (components). Without it, they can't communicate!
+                </div>
+            </div>
+            
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: Power Supply - The Energy Source</h2>
+                <p>The <strong>power supply</strong> converts electricity from the wall to the right type of power for your computer.</p>
+                <h3>Power Supply Info:</h3>
+                <ul>
+                    <li>Measured in watts (500W, 750W, 1000W)</li>
+                    <li>Higher wattage needed for powerful systems</li>
+                    <li>Fails silently - can damage components</li>
+                    <li>Good quality power supply = stable system</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚠️ Security Note:</strong> Hackers can physically tamper with power supplies to cause system crashes or inject malicious hardware!
+                </div>
+            </div>
+            
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: Physical Ports - The Doors</h2>
+                <p><strong>Physical ports</strong> are the physical connections on your computer.</p>
+                <h3>Common Ports:</h3>
+                <ul>
+                    <li><strong>USB:</strong> Universal Serial Bus (keyboards, mice, storage)</li>
+                    <li><strong>Ethernet:</strong> Network cable (internet connection)</li>
+                    <li><strong>HDMI:</strong> Video and audio to monitors</li>
+                    <li><strong>3.5mm Jack:</strong> Headphone/microphone</li>
+                    <li><strong>Type-C:</strong> Modern charging and data transfer</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🚪 Door Analogy:</strong> Ports are doors to your computer. Visitors (data) come in and out through these doors. The more doors, the more entry points!
+                </div>
+            </div>
+            
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: USB Ports - Universal Doors</h2>
+                <p><strong>USB (Universal Serial Bus)</strong> ports are the most common type of physical port.</p>
+                <h3>USB Versions:</h3>
+                <ul>
+                    <li><strong>USB 2.0:</strong> Older, slower (480 Mbps)</li>
+                    <li><strong>USB 3.0/3.1:</strong> Faster (5-10 Gbps)</li>
+                    <li><strong>USB-C:</strong> Newest, reversible, fastest</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚠️ Security Risk:</strong> USB ports are a huge security risk! Hackers can plug in malicious USB drives to install malware, steal data, or bypass security systems. This is called a USB attack!
+                </div>
+                <p><strong>Protection:</strong> Companies disable USB ports or use USB port blockers.</p>
+            </div>
+            
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: Network Ports - Internet Doors</h2>
+                <p>The <strong>network port (Ethernet port)</strong> is how your computer connects to the internet.</p>
+                <h3>Network Port Facts:</h3>
+                <ul>
+                    <li>Connects via Ethernet cable (RJ45)</li>
+                    <li>Faster than WiFi (gigabit = 1000 Mbps)</li>
+                    <li>Data flows in and out through this port</li>
+                    <li>Can sniff (intercept) traffic</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📡 Radio Station Analogy:</strong> Your network port is like a radio transmitter. Everything you broadcast (send) and receive comes through this antenna!
+                </div>
+            </div>
+            
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: Logical Ports - The Virtual Doors</h2>
+                <p>Not all ports are physical! <strong>Logical ports</strong> are virtual doors in software.</p>
+                <h3>Logical Ports Basics:</h3>
+                <ul>
+                    <li>Numbered from 0 to 65,535</li>
+                    <li>Each port is for a specific service</li>
+                    <li>Can be open, closed, or filtered</li>
+                    <li>Hackers scan ports to find entry points</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🚪 Virtual Door Analogy:</strong> If your computer is a nightclub, logical ports are like different rooms. Room 80 (HTTP) is the dance floor, Room 443 (HTTPS) is the secure VIP lounge, Room 22 (SSH) is the back office!
+                </div>
+            </div>
+            
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: Important Logical Ports</h2>
+                <p>Some ports have standard purposes that hackers know about:</p>
+                <h3>Common Ports:</h3>
+                <ul>
+                    <li><strong>Port 22:</strong> SSH (remote access)</li>
+                    <li><strong>Port 80:</strong> HTTP (insecure web traffic)</li>
+                    <li><strong>Port 443:</strong> HTTPS (secure web traffic)</li>
+                    <li><strong>Port 3306:</strong> MySQL (database)</li>
+                    <li><strong>Port 5432:</strong> PostgreSQL (database)</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🎯 Hacker Knowledge:</strong> Hackers know these port numbers. When they scan a server, they check port 80 first because it's almost always open on web servers!
+                </div>
+            </div>
+            
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: Port Scanning - Hacker Reconnaissance</h2>
+                <p><strong>Port scanning</strong> is when hackers check which ports are open on a target system.</p>
+                <h3>How Port Scanning Works:</h3>
+                <ul>
+                    <li>Hacker sends requests to ports 1-65,535</li>
+                    <li>If a port responds, it's open</li>
+                    <li>Open ports = potential entry points</li>
+                    <li>Tools like Nmap automate this</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🔓 Building Security Analogy:</strong> A burglar walks around checking doors (ports). They try each door to see if it's locked. Open doors = ways to break in!
+                </div>
+                <p><strong>Protection:</strong> Firewalls block port scans and close unnecessary ports.</p>
+            </div>
+            
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Firewalls - Port Bouncers</h2>
+                <p>A <strong>firewall</strong> is software/hardware that controls which ports are open and closed.</p>
+                <h3>Firewall Function:</h3>
+                <ul>
+                    <li>Blocks incoming connections to closed ports</li>
+                    <li>Allows outgoing connections (usually)</li>
+                    <li>Inspects traffic for threats</li>
+                    <li>Can block by IP address or port</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🚪 Bouncer Analogy:</strong> A firewall is like a nightclub bouncer. They check who's trying to enter (incoming connections). "Sorry, that port is closed!" Open ports are allowed entry.
+                </div>
+            </div>
+            
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Hardware Security - Physical Attacks</h2>
+                <p>Security isn't just software! Hackers can physically attack hardware.</p>
+                <h3>Physical Security Threats:</h3>
+                <ul>
+                    <li><strong>USB Attacks:</strong> Malicious USB drive plugged in</li>
+                    <li><strong>Theft:</strong> Stealing the entire computer</li>
+                    <li><strong>Hardware Modification:</strong> Adding malicious chips</li>
+                    <li><strong>Cable Tapping:</strong> Intercepting network cables</li>
+                    <li><strong>Power Supply Attacks:</strong> Injecting malware via power</li>
+                </ul>
+                <div class="key-takeaway">
+                    Physical security is just as important as software security!
+                </div>
+            </div>
+            
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: Securing Physical Hardware</h2>
+                <p>How to protect your computer's physical components:</p>
+                <h3>Security Measures:</h3>
+                <ul>
+                    <li><strong>Lock the Case:</strong> Physical locks on computer chassis</li>
+                    <li><strong>Disable USB Ports:</strong> Disable in BIOS or physically block them</li>
+                    <li><strong>Secure Cables:</strong> Lock Ethernet cables to prevent access</li>
+                    <li><strong>Monitor Room Access:</strong> Keep computer in secure location</li>
+                    <li><strong>Remove Unused Ports:</strong> Close unnecessary ports with firewalls</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: BIOS - The Computer's Secret Brain</h2>
+                <p><strong>BIOS (Basic Input/Output System)</strong> is firmware that runs before your operating system.</p>
+                <h3>BIOS Importance:</h3>
+                <ul>
+                    <li>Controls hardware before OS loads</li>
+                    <li>Can disable/enable hardware ports</li>
+                    <li>Sets security passwords</li>
+                    <li>If compromised, can completely control computer</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚠️ Security Risk:</strong> Hackers can modify BIOS to create persistent access, hide malware, or disable security features. BIOS hacks are extremely dangerous!
+                </div>
+            </div>
+            
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Summary - Hardware Components</h2>
+                <h3>Key Components:</h3>
+                <ul>
+                    <li><strong>CPU:</strong> Brain - processes instructions</li>
+                    <li><strong>RAM:</strong> Desk space - fast temporary memory</li>
+                    <li><strong>Storage:</strong> Filing cabinet - permanent storage</li>
+                    <li><strong>GPU:</strong> Art department - graphics processing</li>
+                    <li><strong>Motherboard:</strong> Highway system - connects everything</li>
+                </ul>
+                <h3>Port Types:</h3>
+                <ul>
+                    <li><strong>Physical Ports:</strong> USB, Ethernet, HDMI</li>
+                    <li><strong>Logical Ports:</strong> Port 22, 80, 443, etc.</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Summary & Key Takeaways</h2>
+                <div class="key-takeaway">
+                    ✅ CPUs are the brains, RAM is desk space, storage is filing cabinets
+                </div>
+                <div class="key-takeaway">
+                    ✅ Physical ports (USB, Ethernet) are doors attackers can use
+                </div>
+                <div class="key-takeaway">
+                    ✅ Logical ports (80, 443) are virtual doors to software services
+                </div>
+                <div class="key-takeaway">
+                    ✅ Port scanning helps attackers find open doors to attack
+                </div>
+                <div class="key-takeaway">
+                    ✅ Firewalls act like bouncers, blocking unwanted connections
+                </div>
+                <div class="key-takeaway">
+                    ✅ Physical security matters - someone can plug in malicious USB!
+                </div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Ready for Day 4? We'll set up virtual machines to safely practice hacking!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

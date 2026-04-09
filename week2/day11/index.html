@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 11: Ethical Hacking & Defense Lab - Practical</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; min-height: 100vh; padding: 20px; color: #ddd; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #00d4ff; font-size: 2.5em; margin-bottom: 10px; }
+        .header p { color: #aaa; font-size: 1.1em; }
+        .badge { display: inline-block; background: #ff006e; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .slideshow-container { position: relative; background: #0f3460; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2); margin-bottom: 30px; }
+        .slide { display: none; padding: 60px 40px; text-align: left; min-height: 500px; animation: fadeIn 0.5s; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .slide h2 { color: #00d4ff; font-size: 2em; margin-bottom: 20px; border-bottom: 3px solid #00d4ff; padding-bottom: 15px; }
+        .slide h3 { color: #ff006e; font-size: 1.5em; margin-top: 20px; margin-bottom: 15px; }
+        .slide p, .slide li { font-size: 1.1em; line-height: 1.8; margin-bottom: 15px; color: #e0e0e0; }
+        .slide ul, .slide ol { margin-left: 30px; }
+        .slide li { margin-bottom: 10px; }
+        .analogy-box { background: #1a1a2e; border-left: 5px solid #ff006e; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .analogy-box strong { color: #ff006e; }
+        .example-box { background: #1a1a2e; border-left: 5px solid #00d4ff; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .example-box strong { color: #00d4ff; }
+        .key-takeaway { background: #ff006e; color: white; padding: 20px; border-radius: 5px; margin: 20px 0; font-weight: bold; }
+        .code-block { background: #000; color: #0f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; margin: 15px 0; overflow-x: auto; font-size: 0.95em; }
+        .lab-task { background: #1a1a2e; border: 2px solid #00ff88; padding: 20px; margin: 20px 0; border-radius: 10px; }
+        .lab-task strong { color: #00ff88; }
+        .warning-box { background: #1a1a2e; border-left: 5px solid #ffaa00; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .warning-box strong { color: #ffaa00; }
+        .defense-box { background: #1a1a2e; border-left: 5px solid #00ff88; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .defense-box strong { color: #00ff88; }
+        .controls { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #16213e; border-radius: 10px; }
+        button { background: #00d4ff; color: #1a1a2e; border: none; padding: 12px 25px; font-size: 1em; border-radius: 5px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; }
+        button:hover { background: #ff006e; color: white; }
+        button:disabled { background: #666; cursor: not-allowed; opacity: 0.5; }
+        .slide-counter { color: #00d4ff; font-size: 1.1em; font-weight: bold; }
+        .progress-bar { width: 100%; height: 5px; background: #333; border-radius: 5px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #ff006e); transition: width 0.3s ease; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #00d4ff; text-decoration: none; font-size: 1em; transition: all 0.3s ease; }
+        .back-link:hover { color: #ff006e; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <span class="badge">PRACTICAL LAB</span>
+            <h1>🛡️ Day 11: Ethical Hacking & Defense Lab</h1>
+            <p>Pen Testing Methodology, Vulnerability Assessment, Firewall Setup & Reporting</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Lab Overview — Think Like a Professional</h2>
+                <p>Today combines everything from Week 2 into a complete <strong>ethical hacking engagement</strong> — from reconnaissance to defense implementation and report writing.</p>
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Set up a proper scope and rules of engagement</li>
+                    <li>Perform structured reconnaissance</li>
+                    <li>Run vulnerability assessments</li>
+                    <li>Configure real defenses (firewalls, security headers)</li>
+                    <li>Score vulnerabilities using CVSS</li>
+                    <li>Write a professional penetration test report</li>
+                </ul>
+                <div class="warning-box">
+                    <strong>⚠️ Reminder:</strong> Everything today is practiced on YOUR lab environment (DVWA, local VMs). Never test systems without written permission.
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: Setting Up the Scope</h2>
+                <p>Every professional pen test starts with defining what you're allowed to test.</p>
+                <div class="code-block">
+# Create a scope document:
+cat > scope.txt &lt;&lt;EOF
+=== PENETRATION TEST SCOPE ===
+Target: DVWA on localhost:8080
+Date: $(date +%Y-%m-%d)
+Tester: [Your Name]
+Authorization: Self-owned lab environment
+
+IN SCOPE:
+- Web application testing (DVWA)
+- SQL Injection, XSS, Command Injection
+- File Upload vulnerabilities
+- Authentication testing
+- Network scanning of localhost
+
+OUT OF SCOPE:
+- Denial of Service (DoS) attacks
+- Social Engineering
+- Physical access testing
+- Any external systems
+
+RULES OF ENGAGEMENT:
+- Testing hours: Anytime (lab environment)
+- Stop testing if production impact detected
+- Document all findings with evidence
+EOF
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 1:</strong> Create your scope document. This is the first thing a real pen tester delivers before starting.
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: Reconnaissance — Information Gathering</h2>
+                <h3>Passive Recon (no direct interaction with target):</h3>
+                <div class="code-block">
+# WHOIS lookup:
+whois example.com
+
+# DNS enumeration:
+dig example.com ANY
+dig example.com MX
+dig example.com NS
+host -t txt example.com
+
+# Subdomain discovery with subfinder:
+subfinder -d example.com
+
+# Google Dorking (find exposed data):
+# site:example.com filetype:pdf
+# site:example.com inurl:admin
+# site:example.com intitle:"index of"
+
+# Shodan (search for exposed services):
+# shodan search "apache" "example.com"
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 2:</strong> Run DNS enumeration on a domain you own or example.com. Try Google Dorks to find publicly exposed information. Document what you discover.
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: Active Recon — Scanning the Target</h2>
+                <div class="code-block">
+# Full nmap scan of your lab target:
+sudo nmap -sS -sV -sC -O -p- localhost -oA nmap_full_scan
+
+# This runs:
+#  -sS: SYN scan (stealthy)
+#  -sV: Service version detection
+#  -sC: Default scripts
+#  -O:  OS detection
+#  -p-: All 65535 ports
+#  -oA: Save in all formats (nmap, xml, greppable)
+
+# Quick web technology fingerprint:
+whatweb http://localhost:8080
+
+# Directory brute-forcing:
+dirb http://localhost:8080 /usr/share/wordlists/dirb/common.txt
+
+# Or use gobuster (faster):
+gobuster dir -u http://localhost:8080 -w /usr/share/wordlists/dirb/common.txt
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 3:</strong> Run a full nmap scan on your DVWA instance. Then use dirb or gobuster to find hidden directories. Document all discovered services and directories.
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: Vulnerability Scanning with Nikto</h2>
+                <p><strong>Nikto</strong> is a web server scanner that checks for thousands of known vulnerabilities.</p>
+                <div class="code-block">
+# Basic Nikto scan:
+nikto -h http://localhost:8080
+
+# Scan with specific tuning (only interesting findings):
+nikto -h http://localhost:8080 -Tuning 1234
+
+# Save output to file:
+nikto -h http://localhost:8080 -o nikto_report.html -Format html
+
+# Scan with authentication:
+nikto -h http://localhost:8080 -id admin:password
+
+# Tuning options:
+# 1 = Interesting File
+# 2 = Misconfiguration
+# 3 = Information Disclosure
+# 4 = Injection (XSS/Script)
+# 5 = Remote File Retrieval
+# 6 = Denial of Service
+# 7 = Remote File Retrieval (server-wide)
+# 8 = Command Execution
+# 9 = SQL Injection
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 4:</strong> Run Nikto against DVWA and save the report as HTML. Review the findings — how many vulnerabilities did it discover? Categorize them by severity.
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: CVSS Scoring — Rating Vulnerabilities</h2>
+                <p><strong>CVSS (Common Vulnerability Scoring System)</strong> rates vulnerabilities from 0.0 to 10.0.</p>
+                <h3>Severity Levels:</h3>
+                <ul>
+                    <li><strong>Critical (9.0–10.0):</strong> Remote Code Execution, SQL Injection with data exfiltration</li>
+                    <li><strong>High (7.0–8.9):</strong> Stored XSS, privilege escalation, auth bypass</li>
+                    <li><strong>Medium (4.0–6.9):</strong> Reflected XSS, CSRF, information disclosure</li>
+                    <li><strong>Low (0.1–3.9):</strong> Missing security headers, verbose error messages</li>
+                    <li><strong>None (0.0):</strong> Informational findings</li>
+                </ul>
+                <div class="code-block">
+# CVSS v3.1 Vector String Example:
+# SQL Injection in DVWA:
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+# Score: 9.8 (Critical)
+
+# AV = Attack Vector (Network)
+# AC = Attack Complexity (Low)
+# PR = Privileges Required (None)
+# UI = User Interaction (None)
+# C/I/A = Confidentiality/Integrity/Availability Impact
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 5:</strong> Score these DVWA vulnerabilities using CVSS: SQL Injection, Reflected XSS, Command Injection, File Upload. Use <a href="https://www.first.org/cvss/calculator/3.1" style="color:#00d4ff">first.org/cvss</a> calculator.
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: Linux Firewall — iptables Hands-on</h2>
+                <div class="code-block">
+# View current firewall rules:
+sudo iptables -L -n -v
+
+# Block all incoming traffic by default:
+sudo iptables -P INPUT DROP
+
+# Allow established connections (so you don't lose SSH):
+sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# Allow loopback (localhost):
+sudo iptables -A INPUT -i lo -j ACCEPT
+
+# Allow SSH (port 22):
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+
+# Allow HTTP (port 80):
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+
+# Allow HTTPS (port 443):
+sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+
+# Block a specific IP:
+sudo iptables -A INPUT -s 10.0.0.50 -j DROP
+
+# View rules with line numbers:
+sudo iptables -L -n --line-numbers
+
+# Delete a specific rule:
+sudo iptables -D INPUT 3
+
+# Reset all rules (flush):
+sudo iptables -F
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 6:</strong> Set up a basic firewall that only allows SSH, HTTP, and HTTPS. Test by trying to access a blocked port. Then flush the rules when done.
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: UFW — Simplified Firewall</h2>
+                <div class="code-block">
+# UFW = Uncomplicated Firewall (frontend for iptables)
+sudo apt install ufw -y
+
+# Check status:
+sudo ufw status verbose
+
+# Set default policies:
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Allow specific services:
+sudo ufw allow ssh
+sudo ufw allow http
+sudo ufw allow https
+sudo ufw allow 8080/tcp
+
+# Allow from specific IP:
+sudo ufw allow from 192.168.1.0/24
+
+# Deny a specific port:
+sudo ufw deny 23    # Block Telnet
+
+# Enable the firewall:
+sudo ufw enable
+
+# View numbered rules:
+sudo ufw status numbered
+
+# Delete a rule:
+sudo ufw delete 3
+
+# Disable firewall:
+sudo ufw disable
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 7:</strong> Configure UFW to allow only SSH, HTTP, HTTPS, and port 8080 (DVWA). Enable it and verify with <code>sudo ufw status</code>. Try accessing a blocked port.
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: Fail2Ban — Automated Brute Force Protection</h2>
+                <div class="code-block">
+# Install fail2ban:
+sudo apt install fail2ban -y
+
+# Copy default config:
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+
+# Edit local config:
+sudo nano /etc/fail2ban/jail.local
+
+# Key settings to configure:
+# [DEFAULT]
+# bantime = 3600        # Ban for 1 hour
+# findtime = 600        # Look at last 10 minutes
+# maxretry = 5          # 5 failed attempts = ban
+
+# [sshd]
+# enabled = true
+# port = ssh
+# filter = sshd
+# logpath = /var/log/auth.log
+# maxretry = 3
+
+# Start fail2ban:
+sudo systemctl start fail2ban
+sudo systemctl enable fail2ban
+
+# Check status:
+sudo fail2ban-client status
+sudo fail2ban-client status sshd
+
+# Unban an IP:
+sudo fail2ban-client set sshd unbanip 10.0.0.50
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 8:</strong> Install and configure fail2ban to protect SSH. Set maxretry to 3. Then intentionally fail SSH login 3 times from another terminal. Check if your IP got banned.
+                </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: Security Headers — Hardening Web Apps</h2>
+                <div class="code-block">
+# Check a website's security headers:
+curl -I https://google.com
+
+# Scan for missing headers with nmap:
+nmap --script http-security-headers -p 80,443 localhost
+
+# Add security headers to Apache:
+sudo nano /etc/apache2/conf-enabled/security.conf
+
+# Add these lines:
+# Header always set X-Frame-Options "DENY"
+# Header always set X-Content-Type-Options "nosniff"
+# Header always set X-XSS-Protection "1; mode=block"
+# Header always set Content-Security-Policy "default-src 'self'"
+# Header always set Strict-Transport-Security "max-age=31536000"
+# Header always set Referrer-Policy "no-referrer"
+
+# Enable headers module:
+sudo a2enmod headers
+sudo systemctl restart apache2
+
+# Verify headers are set:
+curl -I http://localhost
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 9:</strong> Check DVWA's current security headers with curl. Then add proper security headers to Apache. Verify they appear in the response.
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: Log Analysis — Finding Attacks in Logs</h2>
+                <div class="code-block">
+# Apache access log — look for suspicious activity:
+sudo tail -100 /var/log/apache2/access.log
+
+# Find SQL injection attempts:
+sudo grep -i "union\|select\|drop\|insert\|update\|delete" \
+  /var/log/apache2/access.log
+
+# Find XSS attempts:
+sudo grep -i "script\|alert\|onerror\|onload" \
+  /var/log/apache2/access.log
+
+# Find directory traversal attempts:
+sudo grep "\.\.\/" /var/log/apache2/access.log
+
+# Find brute force (many 401 errors from same IP):
+sudo awk '$9 == 401 {print $1}' /var/log/apache2/access.log | \
+  sort | uniq -c | sort -rn | head
+
+# Check SSH login failures:
+sudo grep "Failed password" /var/log/auth.log | tail -20
+
+# Count failures by IP:
+sudo grep "Failed password" /var/log/auth.log | \
+  awk '{print $(NF-3)}' | sort | uniq -c | sort -rn
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 10:</strong> After running your attacks on DVWA, analyze Apache's access log. Can you find your SQL injection, XSS, and command injection attempts in the logs?
+                </div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: Snort IDS — Detecting Attacks</h2>
+                <div class="code-block">
+# Install Snort:
+sudo apt install snort -y
+
+# Test Snort config:
+sudo snort -T -c /etc/snort/snort.conf
+
+# Run Snort in IDS mode:
+sudo snort -A console -q -c /etc/snort/snort.conf -i eth0
+
+# Create a custom rule to detect ping:
+# Edit /etc/snort/rules/local.rules:
+echo 'alert icmp any any -> any any (msg:"ICMP Ping Detected"; sid:1000001; rev:1;)' | \
+  sudo tee -a /etc/snort/rules/local.rules
+
+# Create rule to detect SQL injection attempts:
+echo 'alert tcp any any -> any 80 (msg:"SQL Injection Attempt"; \
+  content:"UNION"; nocase; content:"SELECT"; nocase; sid:1000002; rev:1;)' | \
+  sudo tee -a /etc/snort/rules/local.rules
+
+# Test with a ping from another terminal:
+ping -c 3 localhost
+# Snort should alert!
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 11:</strong> Install Snort and create custom rules to detect ICMP pings and SQL injection keywords. Run Snort and trigger alerts by pinging and attempting SQLi on DVWA.
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: Vulnerability Assessment vs Pen Test</h2>
+                <h3>Vulnerability Assessment:</h3>
+                <ul>
+                    <li>Identify and list vulnerabilities — no exploitation</li>
+                    <li>Uses automated scanners (Nessus, OpenVAS, Nikto)</li>
+                    <li>Broader coverage, less depth</li>
+                    <li>Lower risk to target systems</li>
+                </ul>
+                <h3>Penetration Test:</h3>
+                <ul>
+                    <li>Actively exploit vulnerabilities to prove impact</li>
+                    <li>Manual testing + automated tools</li>
+                    <li>Deeper analysis, more focused</li>
+                    <li>Higher risk but proves real-world impact</li>
+                </ul>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 12: Run OpenVAS (if available)</strong>
+                </div>
+                <div class="code-block">
+# Install OpenVAS/GVM:
+sudo apt install gvm -y
+sudo gvm-setup
+sudo gvm-start
+# Access at https://localhost:9392
+                </div>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: Legal Frameworks & Compliance</h2>
+                <h3>Laws You Must Know:</h3>
+                <ul>
+                    <li><strong>CFAA (US):</strong> Computer Fraud and Abuse Act — unauthorized access is a federal crime</li>
+                    <li><strong>IT Act (India):</strong> Section 43, 66 — unauthorized access penalties up to ₹1 crore</li>
+                    <li><strong>GDPR (EU):</strong> Data protection — testing must not expose personal data</li>
+                    <li><strong>HIPAA (US):</strong> Healthcare data — special rules for testing medical systems</li>
+                </ul>
+                <h3>Bug Bounty Platforms:</h3>
+                <div class="code-block">
+# Legal hacking platforms to practice and earn:
+# HackerOne:   https://hackerone.com
+# Bugcrowd:    https://bugcrowd.com
+# Intigriti:   https://intigriti.com
+
+# Free practice platforms:
+# HackTheBox:  https://hackthebox.com
+# TryHackMe:   https://tryhackme.com
+# PicoCTF:     https://picoctf.org
+# OverTheWire: https://overthewire.org
+                </div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Responsible Disclosure Process</h2>
+                <ol>
+                    <li><strong>Discover:</strong> Find the vulnerability through authorized testing</li>
+                    <li><strong>Document:</strong> Create a clear, reproducible report with evidence</li>
+                    <li><strong>Report:</strong> Submit through the organization's security channel or bug bounty platform</li>
+                    <li><strong>Wait:</strong> Give the vendor 90 days to fix (industry standard)</li>
+                    <li><strong>Follow Up:</strong> Check if the fix was applied properly</li>
+                    <li><strong>Disclose:</strong> Optionally publish after the fix (coordinated disclosure)</li>
+                </ol>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 13:</strong> Write a mock responsible disclosure email for the SQL injection vulnerability you found in DVWA. Include: vulnerability description, impact, steps to reproduce, evidence (screenshots), and remediation advice.
+                </div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Writing a Pen Test Report</h2>
+                <h3>Professional Report Structure:</h3>
+                <div class="code-block">
+# Create report template:
+cat > pentest_report.md &lt;&lt;'EOF'
+# Penetration Test Report — DVWA
+
+## 1. Executive Summary
+Brief overview for management. No technical jargon.
+Overall risk rating: CRITICAL
+
+## 2. Scope & Methodology
+- Target: DVWA localhost:8080
+- Date: [date]
+- Methodology: OWASP Testing Guide v4
+
+## 3. Findings Summary
+| # | Vulnerability      | Severity | CVSS |
+|---|-------------------|----------|------|
+| 1 | SQL Injection     | Critical | 9.8  |
+| 2 | Command Injection | Critical | 9.8  |
+| 3 | Stored XSS        | High     | 8.2  |
+| 4 | File Upload RCE   | Critical | 9.8  |
+| 5 | Missing Headers   | Low      | 3.1  |
+
+## 4. Detailed Findings
+### Finding 1: SQL Injection
+**Severity:** Critical (CVSS 9.8)
+**Location:** /vulnerabilities/sqli/
+**Description:** ...
+**Impact:** ...
+**Evidence:** [screenshots]
+**Remediation:** Use parameterized queries
+
+## 5. Remediation Priorities
+## 6. Appendix (raw scan data, tool output)
+EOF
+                </div>
+                <div class="lab-task">
+                    <strong>🧪 Exercise 14:</strong> Create a real pen test report for your DVWA testing. Include at least 3 findings with evidence and remediation advice.
+                </div>
+            </div>
+
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: Proof of Concept (PoC) Documentation</h2>
+                <p>Every finding needs a reproducible PoC so the development team can verify and fix it.</p>
+                <div class="code-block">
+# Good PoC format:
+
+## Finding: SQL Injection in User ID Parameter
+
+### Environment:
+- Target: http://localhost:8080/vulnerabilities/sqli/
+- DVWA Security: Low
+- Browser: Firefox
+- Proxy: Burp Suite 2024.x
+
+### Steps to Reproduce:
+1. Login to DVWA (admin/password)
+2. Navigate to SQL Injection page
+3. Enter in User ID field: 1' UNION SELECT user,password FROM users --
+4. Click Submit
+
+### Expected Result:
+Application should reject the input
+
+### Actual Result:
+Application returns all usernames and password hashes
+from the database
+
+### Evidence:
+[Screenshot of the response showing extracted data]
+
+### Impact:
+Full database compromise. Attacker can extract all
+user credentials, personal data, and potentially
+execute OS commands via SQL.
+
+### Remediation:
+Replace string concatenation with parameterized queries:
+  $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+  $stmt->execute([$id]);
+                </div>
+            </div>
+
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: Career Paths & Certifications</h2>
+                <h3>Certifications to Pursue:</h3>
+                <ul>
+                    <li><strong>CompTIA Security+</strong> — Entry-level, great first cert ($350)</li>
+                    <li><strong>CEH (Certified Ethical Hacker)</strong> — EC-Council, widely recognized ($1,199)</li>
+                    <li><strong>OSCP (Offensive Security Certified Professional)</strong> — Hands-on, highly respected ($1,499)</li>
+                    <li><strong>CISSP</strong> — Management/architecture focused, senior roles ($749)</li>
+                    <li><strong>eJPT (eLearnSecurity Junior Penetration Tester)</strong> — Beginner friendly ($249)</li>
+                </ul>
+                <h3>Career Paths & Salaries:</h3>
+                <ul>
+                    <li><strong>SOC Analyst (L1):</strong> $50K–$70K — Monitor alerts, triage incidents</li>
+                    <li><strong>Penetration Tester:</strong> $80K–$120K — Find and exploit vulnerabilities</li>
+                    <li><strong>Security Engineer:</strong> $100K–$150K — Build and maintain defenses</li>
+                    <li><strong>Red Team Lead:</strong> $130K–$180K — Simulate advanced attacks</li>
+                    <li><strong>Bug Bounty Hunter:</strong> $50K–$500K+ — Find vulnerabilities for rewards</li>
+                </ul>
+            </div>
+
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Week 2 Capstone Challenge</h2>
+                <div class="lab-task">
+                    <strong>🧪 FINAL CAPSTONE: Complete Ethical Hacking Engagement</strong>
+                    <br><br>Perform a full penetration test on DVWA and deliver a professional report:
+                </div>
+                <ol>
+                    <li><strong>Phase 1 — Scope:</strong> Write the rules of engagement document</li>
+                    <li><strong>Phase 2 — Recon:</strong> Nmap full scan, Nikto scan, directory brute-force</li>
+                    <li><strong>Phase 3 — Exploit:</strong> SQL Injection, XSS, Command Injection, File Upload</li>
+                    <li><strong>Phase 4 — Post-Exploit:</strong> Crack extracted hashes, access config files</li>
+                    <li><strong>Phase 5 — Defense:</strong> Set up firewall rules, add security headers, configure fail2ban</li>
+                    <li><strong>Phase 6 — Report:</strong> Write full pen test report with CVSS scores</li>
+                    <li><strong>Phase 7 — Verify:</strong> Re-test after applying defenses — do the attacks still work?</li>
+                </ol>
+                <div class="key-takeaway">
+                    This capstone simulates a real-world security engagement. Complete it and you'll have a portfolio-worthy project.
+                </div>
+            </div>
+
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Week 2 Complete — Skills Mastered</h2>
+                <div class="key-takeaway">✅ Networking — OSI/TCP-IP models, protocols, Wireshark, nmap, packet analysis</div>
+                <div class="key-takeaway">✅ Cryptography — Encryption, hashing, hash cracking, SSL/TLS, digital signatures</div>
+                <div class="key-takeaway">✅ Vulnerabilities — OWASP Top 10, SQLi, XSS, CSRF, command injection, file upload</div>
+                <div class="key-takeaway">✅ Defense — Firewalls, IDS/IPS, security headers, fail2ban, Zero Trust, MFA</div>
+                <div class="key-takeaway">✅ Ethical Hacking — Pen test methodology, CVSS scoring, report writing, legal frameworks</div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Congratulations! Week 2 complete. You now have the foundation skills of a cybersecurity professional. Week 3 takes you into advanced practical application!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            document.getElementById('progressFill').style.width = (currentSlide / totalSlides) * 100 + '%';
+        }
+        function nextSlide() { currentSlide++; showSlide(currentSlide); }
+        function previousSlide() { currentSlide--; showSlide(currentSlide); }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+================================================================================
+CYBERSECURITY BOOTCAMP - CONTENT GENERATION COMMAND
+================================================================================
+
+STRUCTURE: 15 Days = 300 Slides (20 slides per day)
+- Week 1 (Days 1-5): COMPLETED ✅
+- Week 2 (Days 6-10): PENDING
+- Week 3 (Days 11-15): PENDING
+
+================================================================================
+WEEK 2: FOUNDATION SKILLS (Days 6-10)
+================================================================================
+
+Day 6: Networking Basics
+- Slide 1: Welcome - Computers Talking to Each Other
+- Slide 2: What is a Network?
+- Slide 3: LAN vs WAN vs Internet
+- Slide 4: Network Topology (Star, Bus, Mesh)
+- Slide 5: TCP/IP Model
+- Slide 6: OSI Model (7 layers)
+- Slide 7: MAC Addresses
+- Slide 8: IP Addresses (IPv4 vs IPv6)
+- Slide 9: DHCP - Automatic IP Assignment
+- Slide 10: Network Switching
+- Slide 11: Routing
+- Slide 12: ARP (Address Resolution Protocol)
+- Slide 13: ICMP and Ping
+- Slide 14: TCP vs UDP
+- Slide 15: Port Numbers (TCP/UDP ports)
+- Slide 16: Socket Connections
+- Slide 17: Network Sniffing
+- Slide 18: Wireshark - Packet Analyzer
+- Slide 19: Network Security Basics
+- Slide 20: Summary & Career Focus
+
+Day 7: Cryptography 101
+- Slide 1: Welcome - Secret Messages
+- Slide 2: History of Encryption
+- Slide 3: Caesar Cipher - Simplest Encryption
+- Slide 4: Symmetric Encryption (Same Key)
+- Slide 5: Asymmetric Encryption (Public/Private Keys)
+- Slide 6: Hash Functions
+- Slide 7: MD5 (Broken)
+- Slide 8: SHA-256
+- Slide 9: Key Exchange Problem
+- Slide 10: Diffie-Hellman
+- Slide 11: RSA Algorithm
+- Slide 12: SSL/TLS - HTTPS
+- Slide 13: Certificate Authorities
+- Slide 14: Passwords vs Hashing
+- Slide 15: Rainbow Tables
+- Slide 16: Salting Passwords
+- Slide 17: Bcrypt & Argon2
+- Slide 18: Digital Signatures
+- Slide 19: Blockchain Introduction
+- Slide 20: Summary & Real Applications
+
+Day 8: Common Vulnerabilities
+- Slide 1: Welcome - Breaking Systems
+- Slide 2: OWASP Top 10
+- Slide 3: SQL Injection
+- Slide 4: Cross-Site Scripting (XSS)
+- Slide 5: Cross-Site Request Forgery (CSRF)
+- Slide 6: Buffer Overflow
+- Slide 7: Command Injection
+- Slide 8: Path Traversal
+- Slide 9: Weak Authentication
+- Slide 10: Insecure Deserialization
+- Slide 11: XXE Injection
+- Slide 12: Directory Traversal
+- Slide 13: Race Conditions
+- Slide 14: Timing Attacks
+- Slide 15: Logic Flaws
+- Slide 16: Insecure Cryptography
+- Slide 17: Man-in-the-Middle (MITM)
+- Slide 18: Privilege Escalation
+- Slide 19: Information Disclosure
+- Slide 20: Summary & Real CVEs
+
+Day 9: Defense Mechanisms
+- Slide 1: Welcome - Protecting Systems
+- Slide 2: Defense in Depth
+- Slide 3: Firewalls (Stateful/Stateless)
+- Slide 4: Intrusion Detection Systems (IDS)
+- Slide 5: Intrusion Prevention Systems (IPS)
+- Slide 6: WAF - Web Application Firewall
+- Slide 7: VPN - Virtual Private Network
+- Slide 8: Zero Trust Architecture
+- Slide 9: Principle of Least Privilege
+- Slide 10: Input Validation & Sanitization
+- Slide 11: Output Encoding
+- Slide 12: Security Headers (CSP, X-Frame-Options)
+- Slide 13: HTTPS/TLS
+- Slide 14: Multi-Factor Authentication (MFA)
+- Slide 15: Password Policies
+- Slide 16: Antivirus & Malware Detection
+- Slide 17: Endpoint Detection & Response (EDR)
+- Slide 18: Logging & Monitoring
+- Slide 19: Incident Response Procedures
+- Slide 20: Summary & SIEM Systems
+
+Day 10: Ethical Hacking Basics
+- Slide 1: Welcome - Legal Hacking
+- Slide 2: Ethical Hacking Definition
+- Slide 3: Certified Ethical Hacker (CEH)
+- Slide 4: Penetration Testing
+- Slide 5: Vulnerability Assessment
+- Slide 6: Security Audit
+- Slide 7: Scope & Rules of Engagement
+- Slide 8: Legal Frameworks
+- Slide 9: HIPAA & Compliance
+- Slide 10: GDPR Implications
+- Slide 11: Bug Bounty Platforms
+- Slide 12: Responsible Disclosure
+- Slide 13: HackerOne & Bugcrowd
+- Slide 14: Vulnerability Scoring (CVSS)
+- Slide 15: Proof of Concept (POC)
+- Slide 16: Report Writing
+- Slide 17: Client Communication
+- Slide 18: Career Progression
+- Slide 19: Tools & Methodologies
+- Slide 20: Summary & Real World Cases
+
+================================================================================
+WEEK 3: PRACTICAL APPLICATION (Days 11-15)
+================================================================================
+
+Day 11: Web Security
+- Slide 1: Welcome - Hacking Websites
+- Slide 2: How Websites Work
+- Slide 3: HTTP Request/Response
+- Slide 4: Cookies & Sessions
+- Slide 5: Session Hijacking
+- Slide 6: SQL Injection Deep Dive
+- Slide 7: SQL Injection Detection
+- Slide 8: SQL Injection Exploitation
+- Slide 9: XSS Types (Stored, Reflected, DOM)
+- Slide 10: XSS Payloads
+- Slide 11: CSRF Tokens
+- Slide 12: Burp Suite Basics
+- Slide 13: Intercepting Requests
+- Slide 14: Modifying Requests
+- Slide 15: Directory Brute Force
+- Slide 16: API Hacking
+- Slide 17: JWT Vulnerabilities
+- Slide 18: OWASP Top 10 in Practice
+- Slide 19: Web Shell Upload
+- Slide 20: Summary & Real Breach Analysis
+
+Day 12: Password Security
+- Slide 1: Welcome - Breaking In
+- Slide 2: Weak Passwords
+- Slide 3: Dictionary Attacks
+- Slide 4: Brute Force Attacks
+- Slide 5: Rainbow Tables
+- Slide 6: GPU Cracking
+- Slide 7: Hashcat Tool
+- Slide 8: John the Ripper
+- Slide 9: Common Password Patterns
+- Slide 10: Keyboard Walks
+- Slide 11: Birthday Attacks
+- Slide 12: Hash Types (MD5, SHA, bcrypt)
+- Slide 13: Cracking bcrypt
+- Slide 14: Password Spraying
+- Slide 15: Default Credentials
+- Slide 16: Credential Stuffing
+- Slide 17: Two-Factor Bypass
+- Slide 18: Biometric Spoofing
+- Slide 19: Password Managers
+- Slide 20: Summary & Defense Strategies
+
+Day 13: Reconnaissance
+- Slide 1: Welcome - Information Gathering
+- Slide 2: Passive Reconnaissance
+- Slide 3: OSINT Tools
+- Slide 4: Google Dorks
+- Slide 5: Shodan Search Engine
+- Slide 6: DNS Enumeration
+- Slide 7: nmap Scanning
+- Slide 8: Service Enumeration
+- Slide 9: Banner Grabbing
+- Slide 10: nikto - Web Scanner
+- Slide 11: Social Engineering Recon
+- Slide 12: Employee Research
+- Slide 13: Technology Stack Discovery
+- Slide 14: Network Mapping
+- Slide 15: Domain Registration Info
+- Slide 16: Email Enumeration
+- Slide 17: Subdomain Discovery
+- Slide 18: GitHub Leaks
+- Slide 19: Metadata Extraction
+- Slide 20: Summary & Full Reconnaissance
+
+Day 14: Social Engineering
+- Slide 1: Welcome - Hacking Humans
+- Slide 2: Phishing Basics
+- Slide 3: Spear Phishing
+- Slide 4: Whaling
+- Slide 5: Email Spoofing
+- Slide 6: URL Spoofing
+- Slide 7: Creating Convincing Phish
+- Slide 8: Vishing (Voice Phishing)
+- Slide 9: Smishing (SMS Phishing)
+- Slide 10: Pretexting
+- Slide 11: Baiting
+- Slide 12: Tailgating/Piggybacking
+- Slide 13: Dumpster Diving
+- Slide 14: Creating Malicious Documents
+- Slide 15: Macro Exploits
+- Slide 16: PyPhisher & Similar Tools
+- Slide 17: Recognizing Attacks
+- Slide 18: Defense Awareness
+- Slide 19: Security Culture
+- Slide 20: Summary & Real Phishing Cases
+
+Day 15: Capstone Project
+- Slide 1: Welcome - Your Final Challenge
+- Slide 2: Project Overview
+- Slide 3: Setting Up Lab Environment
+- Slide 4: Network Topology
+- Slide 5: Recon Phase
+- Slide 6: Vulnerability Discovery
+- Slide 7: Exploitation Planning
+- Slide 8: Initial Access
+- Slide 9: Privilege Escalation
+- Slide 10: Persistence Techniques
+- Slide 11: Data Exfiltration
+- Slide 12: Covering Tracks
+- Slide 13: Post-Exploitation
+- Slide 14: Report Writing
+- Slide 15: Presentation Skills
+- Slide 16: Career Next Steps
+- Slide 17: Continuous Learning
+- Slide 18: Bug Bounty Career
+- Slide 19: Red Team Career
+- Slide 20: Summary & Congratulations
+
+================================================================================
+IMPLEMENTATION REQUIREMENTS
+================================================================================
+
+For each day, create an HTML file with:
+
+1. FILE PATH: /home/gaurav/ppts/weekX/dayY/index.html
+   Example: /home/gaurav/ppts/week2/day6/index.html
+
+2. BACK LINK PATH: 
+   href="file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html"
+
+3. STYLING:
+   - Dark theme: #1a1a2e (background), #00d4ff (cyan), #ff006e (magenta)
+   - Header: Gradient (135deg, #667eea 0%, #764ba2 100%)
+   - Progress bar: 5px height, linear-gradient(90deg, #00d4ff, #ff006e)
+   - Slide padding: 60px 40px
+   - Min-height: 500px per slide
+
+4. CONTENT BOXES:
+   - .analogy-box: border-left 5px #ff006e, background #1a1a2e
+   - .example-box: border-left 5px #00d4ff, background #1a1a2e
+   - .key-takeaway: background #ff006e, color white
+
+5. INTERACTIVE FEATURES:
+   - 20 slides per day with .slide class
+   - Slide navigation: Previous/Next buttons + Arrow keys
+   - Progress bar updates: (currentSlide / totalSlides) * 100
+   - Fade-in animation: 0.5s
+   - Slide counter: "Slide X / 20"
+
+6. JAVASCRIPT:
+   - showSlide(n) function
+   - nextSlide() and previousSlide() functions
+   - Keyboard navigation (ArrowRight/ArrowLeft)
+   - Button state management (disabled at start/end)
+
+================================================================================
+OPTIONAL ENHANCEMENTS
+================================================================================
+
+- SVG diagrams for networking concepts (Day 6)
+- Encryption flow visualization (Day 7)
+- Attack flow diagrams (Day 8)
+- Defense layers diagram (Day 9)
+- Browser dev tools screenshots (Day 11)
+- Password crack-time graphs (Day 12)
+- OSINT workflow diagrams (Day 13)
+- Email header analysis (Day 14)
+- Step-by-step guides (Day 15)
+
+================================================================================
+METADATA TO STORE IN MEMORY
+================================================================================
+
+WEEK 2 & 3 CONTENT:
+✅ Full outline for Days 6-15 (200 slides total)
+✅ All slide titles and descriptions
+✅ Analogy examples for each day
+✅ Real-world case studies
+✅ Tool examples and commands
+✅ Career information and salaries
+✅ SVG diagram recommendations
+
+FORMATTING STANDARDS:
+✅ Same HTML structure as Days 1-5
+✅ Same CSS color scheme
+✅ Same JavaScript functionality
+✅ Same back-link path format
+✅ 20 slides per day format
+✅ Progress bar functionality
+
+================================================================================
+NEXT COMMAND TO GENERATE WEEK 2 & 3
+================================================================================
+
+"Generate Week 2 and Week 3 content (Days 6-15) using the template and structure
+from Days 1-5. Follow the slide outlines in command.txt. Use file paths:
+/home/gaurav/ppts/week2/dayX/index.html and /home/gaurav/ppts/week3/dayX/index.html
+All back links should point to file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html"
+
+================================================================================

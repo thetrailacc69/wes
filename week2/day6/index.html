@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 6: Networking Basics - Theory</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; min-height: 100vh; padding: 20px; color: #ddd; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #00d4ff; font-size: 2.5em; margin-bottom: 10px; }
+        .header p { color: #aaa; font-size: 1.1em; }
+        .badge { display: inline-block; background: #00d4ff; color: #1a1a2e; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .slideshow-container { position: relative; background: #0f3460; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2); margin-bottom: 30px; }
+        .slide { display: none; padding: 60px 40px; text-align: left; min-height: 500px; animation: fadeIn 0.5s; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .slide h2 { color: #00d4ff; font-size: 2em; margin-bottom: 20px; border-bottom: 3px solid #00d4ff; padding-bottom: 15px; }
+        .slide h3 { color: #ff006e; font-size: 1.5em; margin-top: 20px; margin-bottom: 15px; }
+        .slide p, .slide li { font-size: 1.1em; line-height: 1.8; margin-bottom: 15px; color: #e0e0e0; }
+        .slide ul, .slide ol { margin-left: 30px; }
+        .slide li { margin-bottom: 10px; }
+        .analogy-box { background: #1a1a2e; border-left: 5px solid #ff006e; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .analogy-box strong { color: #ff006e; }
+        .example-box { background: #1a1a2e; border-left: 5px solid #00d4ff; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .example-box strong { color: #00d4ff; }
+        .key-takeaway { background: #ff006e; color: white; padding: 20px; border-radius: 5px; margin: 20px 0; font-weight: bold; }
+        .code-block { background: #000; color: #0f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; margin: 15px 0; overflow-x: auto; }
+        .diagram-box { background: #16213e; border: 2px solid #00d4ff; padding: 20px; border-radius: 10px; margin: 15px 0; text-align: center; }
+        .diagram-box svg { max-width: 100%; }
+        .controls { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #16213e; border-radius: 10px; }
+        button { background: #00d4ff; color: #1a1a2e; border: none; padding: 12px 25px; font-size: 1em; border-radius: 5px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; }
+        button:hover { background: #ff006e; color: white; }
+        button:disabled { background: #666; cursor: not-allowed; opacity: 0.5; }
+        .slide-counter { color: #00d4ff; font-size: 1.1em; font-weight: bold; }
+        .progress-bar { width: 100%; height: 5px; background: #333; border-radius: 5px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #ff006e); transition: width 0.3s ease; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #00d4ff; text-decoration: none; font-size: 1em; transition: all 0.3s ease; }
+        .back-link:hover { color: #ff006e; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <span class="badge">THEORY</span>
+            <h1>🌐 Day 6: Networking Basics</h1>
+            <p>How Computers Talk to Each Other — The Foundation of Cybersecurity</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Welcome — Computers Talking to Each Other</h2>
+                <p>Every cyberattack happens over a <strong>network</strong>. To defend systems or test their security, you must first understand how data flows between machines.</p>
+                <div class="analogy-box">
+                    <strong>🎯 Why This Matters:</strong> A hacker who doesn't understand networking is like a burglar who doesn't know how doors and locks work. Networking is the language of cybersecurity.
+                </div>
+                <p>Today we cover the theory behind networks — from your home WiFi to the global internet backbone.</p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: What is a Network?</h2>
+                <p>A <strong>network</strong> is two or more devices connected to share data and resources.</p>
+                <h3>Components of a Network:</h3>
+                <ul>
+                    <li><strong>Nodes:</strong> Any device on the network (PC, phone, printer, server)</li>
+                    <li><strong>Medium:</strong> How they connect (cables, WiFi, fiber)</li>
+                    <li><strong>Protocols:</strong> Rules they follow to communicate (TCP/IP)</li>
+                    <li><strong>Switches/Routers:</strong> Devices that direct traffic</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💡 Simplest Network:</strong> Two laptops connected by a single Ethernet cable — that's a network!
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: LAN vs WAN vs Internet</h2>
+                <h3>LAN — Local Area Network</h3>
+                <ul>
+                    <li>Covers a small area (home, office, school)</li>
+                    <li>Fast speeds (100 Mbps – 10 Gbps)</li>
+                    <li>You own and control the hardware</li>
+                </ul>
+                <h3>WAN — Wide Area Network</h3>
+                <ul>
+                    <li>Covers large geographic areas (cities, countries)</li>
+                    <li>Connects multiple LANs together</li>
+                    <li>ISPs provide the infrastructure</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🏠 Analogy:</strong> LAN = rooms in your house. WAN = roads connecting houses. Internet = the entire city road network connecting everything.
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: Network Topologies</h2>
+                <p>Topology describes how devices are arranged in a network.</p>
+                <h3>Common Topologies:</h3>
+                <ul>
+                    <li><strong>Star:</strong> All devices connect to a central switch/hub. Most common today. If the center dies, everything goes down.</li>
+                    <li><strong>Bus:</strong> All devices share one cable. Old-school. One break kills the whole network.</li>
+                    <li><strong>Mesh:</strong> Every device connects to every other device. Extremely resilient. Used in military and critical infrastructure.</li>
+                    <li><strong>Ring:</strong> Devices form a loop. Data travels in one direction. A single failure can break the loop.</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🔒 Security Note:</strong> Star topology lets you monitor all traffic at the central switch — great for IDS/IPS deployment.
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: The TCP/IP Model</h2>
+                <p>The <strong>TCP/IP model</strong> is the practical framework the internet actually runs on. It has 4 layers:</p>
+                <div class="diagram-box">
+                    <svg width="400" height="220" viewBox="0 0 400 220">
+                        <rect x="50" y="10" width="300" height="45" rx="8" fill="#ff006e"/>
+                        <text x="200" y="38" fill="white" text-anchor="middle" font-size="16" font-weight="bold">4. Application (HTTP, DNS, FTP)</text>
+                        <rect x="50" y="60" width="300" height="45" rx="8" fill="#cc005a"/>
+                        <text x="200" y="88" fill="white" text-anchor="middle" font-size="16" font-weight="bold">3. Transport (TCP, UDP)</text>
+                        <rect x="50" y="110" width="300" height="45" rx="8" fill="#00d4ff"/>
+                        <text x="200" y="138" fill="#1a1a2e" text-anchor="middle" font-size="16" font-weight="bold">2. Internet (IP, ICMP)</text>
+                        <rect x="50" y="160" width="300" height="45" rx="8" fill="#0088aa"/>
+                        <text x="200" y="188" fill="white" text-anchor="middle" font-size="16" font-weight="bold">1. Network Access (Ethernet, WiFi)</text>
+                    </svg>
+                </div>
+                <p>Data flows <strong>down</strong> the layers when sending and <strong>up</strong> the layers when receiving. Each layer adds its own header.</p>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: The OSI Model — 7 Layers</h2>
+                <p>The <strong>OSI (Open Systems Interconnection)</strong> model is the theoretical reference model with 7 layers.</p>
+                <ul>
+                    <li><strong>Layer 7 — Application:</strong> HTTP, FTP, SMTP (what users interact with)</li>
+                    <li><strong>Layer 6 — Presentation:</strong> Encryption, compression, data formatting</li>
+                    <li><strong>Layer 5 — Session:</strong> Establishes, manages, terminates connections</li>
+                    <li><strong>Layer 4 — Transport:</strong> TCP/UDP — reliable vs fast delivery</li>
+                    <li><strong>Layer 3 — Network:</strong> IP addressing and routing</li>
+                    <li><strong>Layer 2 — Data Link:</strong> MAC addresses, switches, frames</li>
+                    <li><strong>Layer 1 — Physical:</strong> Cables, signals, electrical impulses</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📝 Memory Trick:</strong> "Please Do Not Throw Sausage Pizza Away" — Physical, Data Link, Network, Transport, Session, Presentation, Application
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: MAC Addresses</h2>
+                <p>A <strong>MAC (Media Access Control) address</strong> is a unique hardware identifier burned into every network card.</p>
+                <h3>Key Facts:</h3>
+                <ul>
+                    <li>48-bit address written in hexadecimal: <code>AA:BB:CC:DD:EE:FF</code></li>
+                    <li>First 3 bytes = manufacturer (OUI). Last 3 bytes = unique device ID.</li>
+                    <li>Works at <strong>Layer 2</strong> (Data Link) — used within a local network</li>
+                    <li>Cannot be routed across the internet (unlike IP addresses)</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🔍 Security Relevance:</strong> Attackers can spoof MAC addresses to bypass network access controls (MAC filtering). Never rely on MAC filtering alone for security.
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: IP Addresses — IPv4 vs IPv6</h2>
+                <h3>IPv4:</h3>
+                <ul>
+                    <li>32-bit address: <code>192.168.1.1</code></li>
+                    <li>~4.3 billion addresses — we've run out!</li>
+                    <li>Private ranges: 10.x.x.x, 172.16-31.x.x, 192.168.x.x</li>
+                </ul>
+                <h3>IPv6:</h3>
+                <ul>
+                    <li>128-bit address: <code>2001:0db8:85a3::8a2e:0370:7334</code></li>
+                    <li>340 undecillion addresses — enough for every atom on Earth</li>
+                    <li>Built-in IPsec support for security</li>
+                </ul>
+                <div class="key-takeaway">
+                    IP addresses operate at Layer 3 (Network). They are the foundation of routing — every packet must have a source and destination IP.
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: DHCP — Automatic IP Assignment</h2>
+                <p><strong>DHCP (Dynamic Host Configuration Protocol)</strong> automatically assigns IP addresses to devices on a network.</p>
+                <h3>The DORA Process:</h3>
+                <ol>
+                    <li><strong>Discover:</strong> Device broadcasts "I need an IP!"</li>
+                    <li><strong>Offer:</strong> DHCP server responds "Here's 192.168.1.50"</li>
+                    <li><strong>Request:</strong> Device says "I'll take that one!"</li>
+                    <li><strong>Acknowledge:</strong> Server confirms "It's yours for 24 hours"</li>
+                </ol>
+                <div class="example-box">
+                    <strong>⚠️ Attack Vector:</strong> A rogue DHCP server can hand out fake gateway addresses, redirecting all traffic through the attacker (DHCP Spoofing / Man-in-the-Middle).
+                </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: Network Switching</h2>
+                <p>A <strong>switch</strong> connects devices within a LAN and forwards data based on MAC addresses.</p>
+                <h3>How a Switch Works:</h3>
+                <ul>
+                    <li>Maintains a <strong>MAC address table</strong> mapping ports to MAC addresses</li>
+                    <li>When a frame arrives, it checks the destination MAC</li>
+                    <li>Forwards the frame only to the correct port (not all ports like a hub)</li>
+                    <li>This is why switches are smarter and more secure than hubs</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📬 Analogy:</strong> A hub is like shouting in a room — everyone hears. A switch is like whispering directly to the right person. Hackers prefer hubs because they can eavesdrop easily!
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: Routing — Finding the Best Path</h2>
+                <p>A <strong>router</strong> connects different networks and forwards packets based on IP addresses (Layer 3).</p>
+                <h3>How Routing Works:</h3>
+                <ul>
+                    <li>Router examines the <strong>destination IP</strong> of each packet</li>
+                    <li>Looks up its <strong>routing table</strong> to find the best next hop</li>
+                    <li>Forwards the packet toward the destination network</li>
+                    <li>Process repeats at each router until the packet arrives</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🗺️ Example:</strong> When you visit google.com, your packet may pass through 10-15 routers before reaching Google's servers. Each router makes an independent forwarding decision.
+                </div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: ARP — Address Resolution Protocol</h2>
+                <p><strong>ARP</strong> translates IP addresses (Layer 3) to MAC addresses (Layer 2) within a local network.</p>
+                <h3>How ARP Works:</h3>
+                <ol>
+                    <li>Device A wants to send data to 192.168.1.10</li>
+                    <li>Device A broadcasts: "Who has 192.168.1.10? Tell me your MAC!"</li>
+                    <li>Device B replies: "That's me! My MAC is AA:BB:CC:DD:EE:FF"</li>
+                    <li>Device A caches this in its ARP table for future use</li>
+                </ol>
+                <div class="key-takeaway">
+                    ⚠️ ARP Poisoning/Spoofing: An attacker can send fake ARP replies, associating their MAC with the gateway's IP — intercepting all traffic. This is a classic Man-in-the-Middle attack.
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: ICMP and Ping</h2>
+                <p><strong>ICMP (Internet Control Message Protocol)</strong> is used for diagnostics and error reporting.</p>
+                <h3>Common ICMP Uses:</h3>
+                <ul>
+                    <li><strong>Ping:</strong> Sends ICMP Echo Request → receives Echo Reply. Tests if a host is alive.</li>
+                    <li><strong>Traceroute:</strong> Maps the path packets take through routers</li>
+                    <li><strong>Destination Unreachable:</strong> Router tells you the target can't be reached</li>
+                    <li><strong>Time Exceeded:</strong> Packet's TTL hit zero — it expired en route</li>
+                </ul>
+                <div class="code-block">
+$ ping 8.8.8.8
+PING 8.8.8.8: 64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=12.3 ms
+$ traceroute google.com
+ 1  192.168.1.1     1.2 ms
+ 2  10.0.0.1        5.4 ms
+ 3  72.14.215.85   12.1 ms
+                </div>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: TCP vs UDP</h2>
+                <h3>TCP — Transmission Control Protocol</h3>
+                <ul>
+                    <li>Connection-oriented (3-way handshake: SYN → SYN-ACK → ACK)</li>
+                    <li>Guarantees delivery, ordering, and error checking</li>
+                    <li>Slower but reliable. Used for: HTTP, SSH, FTP, Email</li>
+                </ul>
+                <h3>UDP — User Datagram Protocol</h3>
+                <ul>
+                    <li>Connectionless — fire and forget</li>
+                    <li>No delivery guarantee, no ordering</li>
+                    <li>Faster. Used for: DNS, video streaming, gaming, VoIP</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>📞 Analogy:</strong> TCP = phone call (you confirm the other person is there before talking). UDP = shouting out the window (you just send it and hope someone hears).
+                </div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Port Numbers</h2>
+                <p>A <strong>port</strong> is a logical endpoint for communication. IP gets you to the machine; the port gets you to the right application.</p>
+                <h3>Well-Known Ports (0–1023):</h3>
+                <ul>
+                    <li><strong>21</strong> — FTP | <strong>22</strong> — SSH | <strong>23</strong> — Telnet</li>
+                    <li><strong>25</strong> — SMTP | <strong>53</strong> — DNS | <strong>80</strong> — HTTP</li>
+                    <li><strong>110</strong> — POP3 | <strong>143</strong> — IMAP | <strong>443</strong> — HTTPS</li>
+                    <li><strong>3389</strong> — RDP | <strong>3306</strong> — MySQL | <strong>8080</strong> — HTTP Alt</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🔍 Hacker's View:</strong> Open ports = open doors. Port scanning with nmap reveals which services are running — the first step in most attacks.
+                </div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Socket Connections</h2>
+                <p>A <strong>socket</strong> is the combination of an IP address + port number. It uniquely identifies a connection endpoint.</p>
+                <div class="code-block">
+Socket = IP Address + Port Number
+Example: 192.168.1.5:443 (your machine, HTTPS)
+         142.250.80.46:80 (Google's server, HTTP)
+                </div>
+                <h3>A full connection is defined by:</h3>
+                <ul>
+                    <li>Source IP + Source Port</li>
+                    <li>Destination IP + Destination Port</li>
+                    <li>Protocol (TCP or UDP)</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🏢 Analogy:</strong> IP address = building address. Port = apartment number. Socket = the full address that guarantees your delivery reaches the exact right person.
+                </div>
+            </div>
+
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: Network Sniffing — Theory</h2>
+                <p><strong>Network sniffing</strong> is the act of capturing and analyzing packets traveling across a network.</p>
+                <h3>How Sniffing Works:</h3>
+                <ul>
+                    <li>A network interface card (NIC) is put into <strong>promiscuous mode</strong></li>
+                    <li>Instead of ignoring packets not meant for it, it captures everything</li>
+                    <li>Tools reassemble and decode the captured packets</li>
+                </ul>
+                <h3>Types of Sniffing:</h3>
+                <ul>
+                    <li><strong>Passive:</strong> Just listening on a hub or mirrored port — hard to detect</li>
+                    <li><strong>Active:</strong> Using ARP spoofing or MAC flooding to redirect traffic — detectable</li>
+                </ul>
+                <div class="key-takeaway">
+                    Unencrypted traffic (HTTP, FTP, Telnet) reveals everything — passwords, data, cookies. Always use encryption!
+                </div>
+            </div>
+
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: Wireshark — Packet Analyzer Theory</h2>
+                <p><strong>Wireshark</strong> is the world's most popular packet analysis tool. It captures live network traffic and lets you inspect every single packet.</p>
+                <h3>What Wireshark Shows You:</h3>
+                <ul>
+                    <li>Source and destination IPs and MACs</li>
+                    <li>Protocol being used (TCP, UDP, HTTP, DNS, etc.)</li>
+                    <li>Packet payload (the actual data being transmitted)</li>
+                    <li>Timestamps, sequence numbers, flags</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🛡️ Use Cases:</strong> Forensic analysis after a breach, detecting malware communication (C2 callbacks), monitoring for unauthorized data exfiltration, troubleshooting network issues.
+                </div>
+            </div>
+
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Network Security Fundamentals</h2>
+                <p>Every concept we covered today has a security implication:</p>
+                <ul>
+                    <li><strong>ARP:</strong> Poisoning attacks redirect traffic</li>
+                    <li><strong>DHCP:</strong> Rogue servers enable MITM</li>
+                    <li><strong>DNS:</strong> Spoofing redirects users to fake websites</li>
+                    <li><strong>Open Ports:</strong> Each open port is an attack surface</li>
+                    <li><strong>Unencrypted Protocols:</strong> FTP, HTTP, Telnet leak credentials</li>
+                    <li><strong>MAC Spoofing:</strong> Bypasses basic access controls</li>
+                </ul>
+                <div class="key-takeaway">
+                    Understanding networking is the #1 prerequisite for both attacking and defending systems. Every tool you'll use — nmap, Wireshark, Burp Suite — relies on these fundamentals.
+                </div>
+            </div>
+
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Summary & What's Next</h2>
+                <div class="key-takeaway">✅ Networks connect devices using protocols, addresses, and physical/wireless media</div>
+                <div class="key-takeaway">✅ OSI (7 layers) and TCP/IP (4 layers) define how data flows</div>
+                <div class="key-takeaway">✅ MAC = local identity, IP = global identity, Port = application identity</div>
+                <div class="key-takeaway">✅ TCP = reliable, UDP = fast. Both are essential to understand</div>
+                <div class="key-takeaway">✅ ARP, DHCP, DNS all have attack vectors hackers exploit</div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Next: Day 7 covers Cryptography 101 — how we protect data with math!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            document.getElementById('progressFill').style.width = (currentSlide / totalSlides) * 100 + '%';
+        }
+        function nextSlide() { currentSlide++; showSlide(currentSlide); }
+        function previousSlide() { currentSlide--; showSlide(currentSlide); }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

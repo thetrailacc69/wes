@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2: The Attacker's Mindset - Why Do People Hack?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ddd;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 1.1em;
+        }
+        
+        .slideshow-container {
+            position: relative;
+            background: #0f3460;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 40px;
+            text-align: left;
+            min-height: 500px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide h2 {
+            color: #00d4ff;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #00d4ff;
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            color: #ff006e;
+            font-size: 1.5em;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+        
+        .slide ul {
+            margin-left: 30px;
+        }
+        
+        .slide li {
+            margin-bottom: 10px;
+        }
+        
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .comparison-item {
+            background: #1a1a2e;
+            border-left: 5px solid;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .red-team {
+            border-color: #ff006e;
+        }
+        
+        .blue-team {
+            border-color: #00d4ff;
+        }
+        
+        .red-team strong {
+            color: #ff006e;
+        }
+        
+        .blue-team strong {
+            color: #00d4ff;
+        }
+        
+        .analogy-box {
+            background: #1a1a2e;
+            border-left: 5px solid #ff006e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .analogy-box strong {
+            color: #ff006e;
+        }
+        
+        .example-box {
+            background: #1a1a2e;
+            border-left: 5px solid #00d4ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example-box strong {
+            color: #00d4ff;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #16213e;
+            border-radius: 10px;
+        }
+        
+        button {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #ff006e;
+            color: white;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .slide-counter {
+            color: #00d4ff;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #ff006e);
+            transition: width 0.3s ease;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #ff006e;
+            margin-left: 10px;
+        }
+        
+        .key-takeaway {
+            background: #ff006e;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <h1>🎯 Day 2: The Attacker's Mindset</h1>
+            <p>Why Do People Hack? Red Teams vs Blue Teams & Bug Bounties</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <h2>Slide 1: Welcome - Why Understand Attackers?</h2>
+                <p>To protect something, you need to think like someone who wants to attack it.</p>
+                <div class="analogy-box">
+                    <strong>🎮 Video Game Analogy:</strong> If you're designing a castle, you need to think like a thief. Where would they sneak in? What walls are weak? Only then can you build a strong castle!
+                </div>
+                <p>Today, we'll explore:</p>
+                <ul>
+                    <li>Why people hack (motivations)</li>
+                    <li>Different types of hackers</li>
+                    <li>Ethical vs. unethical hacking</li>
+                    <li>Careers in cybersecurity</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <h2>Slide 2: The Big Question - Why Hack?</h2>
+                <p>People hack for many different reasons. Let's explore the main motivations:</p>
+                <h3>Primary Motivations:</h3>
+                <ul>
+                    <li><strong>Money:</strong> Stealing credit card info, ransoms, selling data</li>
+                    <li><strong>Power:</strong> Showing off skills, controlling systems</li>
+                    <li><strong>Activism:</strong> Making political or social statements</li>
+                    <li><strong>Curiosity:</strong> Learning how systems work (White Hat hackers)</li>
+                    <li><strong>Job:</strong> Government agencies hacking for national security</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💡 Real Example:</strong> A hacker might steal customer data from a store and sell it to criminals for thousands of dollars!
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <h2>Slide 3: Motivation #1 - Money</h2>
+                <p>The most common reason people hack is to make money.</p>
+                <h3>How hackers make money:</h3>
+                <ul>
+                    <li><strong>Ransom:</strong> Encrypt company data, demand payment to decrypt</li>
+                    <li><strong>Stealing Credit Cards:</strong> Sell stolen card info online</li>
+                    <li><strong>Identity Theft:</strong> Use stolen personal info to open fake accounts</li>
+                    <li><strong>Data Extortion:</strong> Steal private data, threaten to release it</li>
+                    <li><strong>Fraud:</strong> Use hacked accounts to transfer money</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🏦 Bank Robbery Analogy:</strong> Instead of robbing a physical bank, cyber criminals rob banks through the internet. No gun needed!
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="slide">
+                <h2>Slide 4: Motivation #2 - Power & Ego</h2>
+                <p>Some hackers do it for fame, respect, or to prove they're smart.</p>
+                <h3>Power-Motivated Hacking:</h3>
+                <ul>
+                    <li><strong>Show Off Skills:</strong> Hack and publicly announce it to gain fame</li>
+                    <li><strong>Control Systems:</strong> Taking down websites (Denial of Service attacks)</li>
+                    <li><strong>Dominance:</strong> Proving they're better than other hackers</li>
+                    <li><strong>Revenge:</strong> Getting back at someone by hacking them</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🌐 Real Example:</strong> In 2014, a hacker group hacked Sony Pictures and leaked movies, trying to make a political statement. Everyone knew who did it!
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="slide">
+                <h2>Slide 5: Motivation #3 - Activism & Politics</h2>
+                <p><strong>Hacktivists</strong> use hacking as a tool for social or political change.</p>
+                <h3>Hacktivist Goals:</h3>
+                <ul>
+                    <li>Expose corruption in governments</li>
+                    <li>Leak confidential information to the public</li>
+                    <li>Protest against companies or policies</li>
+                    <li>Expose human rights abuses</li>
+                </ul>
+                <div class="example-box">
+                    <strong>🌍 Real Example:</strong> WikiLeaks (not hackers themselves) published leaked diplomatic cables that exposed government secrets. Some see them as heroes, others see them as criminals!
+                </div>
+                <p><strong>Key Point:</strong> Even if the goal is "good," the methods are illegal!</p>
+            </div>
+            
+            <!-- Slide 6 -->
+            <div class="slide">
+                <h2>Slide 6: Motivation #4 - Curiosity & Learning</h2>
+                <p>Some people hack just to understand how systems work. These are often the "White Hat" hackers.</p>
+                <h3>Curious Hackers:</h3>
+                <ul>
+                    <li>Want to find bugs and report them responsibly</li>
+                    <li>Test security systems to improve them</li>
+                    <li>Learn about technology and how it works</li>
+                    <li>No intent to cause harm or make money</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🔬 Scientist Analogy:</strong> A scientist studies germs not to create disease, but to understand biology and create medicines!
+                </div>
+                <p>These are the hackers companies hire to protect them!</p>
+            </div>
+            
+            <!-- Slide 7 -->
+            <div class="slide">
+                <h2>Slide 7: Motivation #5 - State Actors</h2>
+                <p>Governments also hack each other and foreign companies for national security.</p>
+                <h3>Government Hacking:</h3>
+                <ul>
+                    <li><strong>Espionage:</strong> Stealing military or trade secrets</li>
+                    <li><strong>Warfare:</strong> Disrupting enemy infrastructure</li>
+                    <li><strong>Intelligence:</strong> Gathering information on threats</li>
+                    <li><strong>Defense:</strong> Protecting against enemy attacks</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚔️ Real Example:</strong> The US and China accuse each other of hacking into government systems and stealing technology secrets. It's like cyber warfare!
+                </div>
+            </div>
+            
+            <!-- Slide 8 -->
+            <div class="slide">
+                <h2>Slide 8: Types of Hackers - Hat Colors</h2>
+                <p>Hackers are often categorized by their intentions. We use "hat" colors (like cowboys!):</p>
+                <div class="comparison-box">
+                    <div class="comparison-item blue-team">
+                        <strong>🤠 White Hats</strong><br>
+                        • Find bugs to help
+                        <br>• Work for companies
+                        <br>• Get paid legally
+                        <br>• Called "Security Researchers"
+                    </div>
+                    <div class="comparison-item red-team">
+                        <strong>🎩 Black Hats</strong><br>
+                        • Break in to steal/damage
+                        <br>• Work for criminals
+                        <br>• Make money illegally
+                        <br>• Called "Cybercriminals"
+                    </div>
+                </div>
+                <p style="margin-top: 20px;"><strong>Gray Hats:</strong> Somewhere in between - find bugs without permission but don't steal (ethically questionable)</p>
+            </div>
+            
+            <!-- Slide 9 -->
+            <div class="slide">
+                <h2>Slide 9: White Hat Hackers - The Good Guys</h2>
+                <p><strong>White Hat hackers</strong> use their skills to find and fix security problems.</p>
+                <h3>What White Hats Do:</h3>
+                <ul>
+                    <li>Find bugs in software and websites</li>
+                    <li>Tell companies about the bugs (responsibly)</li>
+                    <li>Help companies fix security problems</li>
+                    <li>Perform security tests with permission</li>
+                </ul>
+                <h3>White Hat Jobs:</h3>
+                <ul>
+                    <li><strong>Security Analyst:</strong> Tests systems for weaknesses</li>
+                    <li><strong>Penetration Tester:</strong> Hacks systems to find vulnerabilities</li>
+                    <li><strong>Security Researcher:</strong> Studies new hacking techniques to defend against them</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 10 -->
+            <div class="slide">
+                <h2>Slide 10: Black Hat Hackers - The Bad Guys</h2>
+                <p><strong>Black Hat hackers</strong> hack for profit, power, or to cause damage. They're criminals.</p>
+                <h3>What Black Hats Do:</h3>
+                <ul>
+                    <li>Steal credit card information</li>
+                    <li>Encrypt files and demand ransom (ransomware)</li>
+                    <li>Steal personal data for identity theft</li>
+                    <li>Spy on companies to sell secrets</li>
+                    <li>Destroy data or shut down systems</li>
+                </ul>
+                <div class="example-box">
+                    <strong>⚠️ Real Example:</strong> The Colonial Pipeline hack (2021) encrypted fuel company data. Attackers demanded $4.4 million in Bitcoin!
+                </div>
+            </div>
+            
+            <!-- Slide 11 -->
+            <div class="slide">
+                <h2>Slide 11: Gray Hat Hackers - The In-Between</h2>
+                <p><strong>Gray Hat hackers</strong> find bugs in systems without permission, but don't steal data.</p>
+                <h3>Gray Hat Behavior:</h3>
+                <ul>
+                    <li>Hack systems without asking permission</li>
+                    <li>Don't steal or cause damage</li>
+                    <li>Usually notify the company (sometimes anonymously)</li>
+                    <li>May demand recognition or payment</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🔐 House Lock Analogy:</strong> Gray hats test your door locks without asking, find they're weak, then tell you to fix them. Good info, but illegal entry!
+                </div>
+                <p><strong>⚠️ Risk:</strong> Gray hats can get in legal trouble even if they don't steal anything!</p>
+            </div>
+            
+            <!-- Slide 12 -->
+            <div class="slide">
+                <h2>Slide 12: Red Teams vs. Blue Teams</h2>
+                <p>In cybersecurity, we use military terms to describe offense vs. defense:</p>
+                <div class="comparison-box">
+                    <div class="comparison-item red-team">
+                        <strong>🔴 Red Team</strong><br>
+                        • Attack/Offense
+                        <br>• Try to find weaknesses
+                        <br>• Penetration testers
+                        <br>• Think like attackers
+                    </div>
+                    <div class="comparison-item blue-team">
+                        <strong>🔵 Blue Team</strong><br>
+                        • Defense
+                        <br>• Protect systems
+                        <br>• Monitor for attacks
+                        <br>• Fix vulnerabilities
+                    </div>
+                </div>
+                <p style="margin-top: 20px;">Good companies have both! Red teams find problems, Blue teams fix them!</p>
+            </div>
+            
+            <!-- Slide 13 -->
+            <div class="slide">
+                <h2>Slide 13: Red Team - Offensive Security</h2>
+                <p><strong>Red teams</strong> are professional hackers hired by companies to attack their systems.</p>
+                <h3>Red Team Jobs:</h3>
+                <ul>
+                    <li><strong>Penetration Tester:</strong> Breaks into systems with permission</li>
+                    <li><strong>Security Researcher:</strong> Finds new attack techniques</li>
+                    <li><strong>Exploit Developer:</strong> Creates tools to demonstrate vulnerabilities</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💼 Real Job Description:</strong> "We hire expert hackers to test our systems. You'll hack our infrastructure, and we'll pay you $100k/year to do it legally!"
+                </div>
+                <p><strong>Key Advantage:</strong> Get paid to hack = Legal + ethical + good salary!</p>
+            </div>
+            
+            <!-- Slide 14 -->
+            <div class="slide">
+                <h2>Slide 14: Blue Team - Defensive Security</h2>
+                <p><strong>Blue teams</strong> protect systems from attacks. They're the defenders.</p>
+                <h3>Blue Team Jobs:</h3>
+                <ul>
+                    <li><strong>Security Analyst:</strong> Monitors systems for attacks</li>
+                    <li><strong>Incident Responder:</strong> Responds when a system is hacked</li>
+                    <li><strong>System Administrator:</strong> Keeps systems secure and updated</li>
+                </ul>
+                <h3>Blue Team Responsibilities:</h3>
+                <ul>
+                    <li>Install firewalls and antivirus software</li>
+                    <li>Monitor logs for suspicious activity</li>
+                    <li>Respond to hacking attempts</li>
+                    <li>Fix bugs before hackers find them</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 15 -->
+            <div class="slide">
+                <h2>Slide 15: Bug Bounty Programs - Hacking for Good!</h2>
+                <p><strong>Bug bounty programs</strong> pay hackers to find bugs in software.</p>
+                <h3>How They Work:</h3>
+                <ul>
+                    <li>Companies announce: "Find bugs in our software, we'll pay you!"</li>
+                    <li>Hackers test the software</li>
+                    <li>Hackers report bugs they find</li>
+                    <li>Companies pay bounties ($100 to $50,000+)</li>
+                </ul>
+                <div class="example-box">
+                    <strong>💰 Real Example:</strong> Google pays bug bounties. A hacker found a bug, reported it, and earned $50,000!
+                </div>
+                <p><strong>Why it works:</strong> Companies can't test everything themselves. Hackers get paid. Win-win!</p>
+            </div>
+            
+            <!-- Slide 16 -->
+            <div class="slide">
+                <h2>Slide 16: Famous Bug Bounty Programs</h2>
+                <p>Many big companies run bug bounty programs:</p>
+                <h3>Big Programs:</h3>
+                <ul>
+                    <li><strong>Google:</strong> Pays up to $250,000 for critical bugs</li>
+                    <li><strong>Microsoft:</strong> Bounties up to $250,000</li>
+                    <li><strong>Apple:</strong> Bounties up to $1 million!</li>
+                    <li><strong>Facebook:</strong> Pays thousands for security bugs</li>
+                </ul>
+                <div class="analogy-box">
+                    <strong>🎯 Crowdsourcing Analogy:</strong> Instead of hiring 1000 security testers, companies ask millions of hackers worldwide: "Find bugs, I'll pay you." It's crowdsourced security!
+                </div>
+            </div>
+            
+            <!-- Slide 17 -->
+            <div class="slide">
+                <h2>Slide 17: How to Get Started with Bug Bounties</h2>
+                <p>Want to earn money finding bugs ethically? Here's how:</p>
+                <h3>Steps:</h3>
+                <ul>
+                    <li><strong>Learn Security:</strong> Understand hacking techniques (we're teaching you!)</li>
+                    <li><strong>Find Programs:</strong> Websites like HackerOne, Bugcrowd list programs</li>
+                    <li><strong>Test Software:</strong> Download and test their apps/websites</li>
+                    <li><strong>Find Bugs:</strong> Look for security vulnerabilities</li>
+                    <li><strong>Report Responsibly:</strong> Tell company privately, don't publish publicly</li>
+                    <li><strong>Get Paid:</strong> Companies pay you for finding bugs!</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 18 -->
+            <div class="slide">
+                <h2>Slide 18: Cybersecurity Career Paths</h2>
+                <p>Understanding the attacker mindset opens many career doors!</p>
+                <h3>Popular Cybersecurity Jobs:</h3>
+                <ul>
+                    <li><strong>Penetration Tester:</strong> $80k-$150k/year (hack companies for them)</li>
+                    <li><strong>Security Analyst:</strong> $60k-$100k/year (monitor systems)</li>
+                    <li><strong>Security Architect:</strong> $100k-$200k/year (design secure systems)</li>
+                    <li><strong>Incident Responder:</strong> $70k-$130k/year (respond to hacks)</li>
+                    <li><strong>Bug Bounty Hunter:</strong> Variable (can make $10k-$100k+/year)</li>
+                </ul>
+                <p><strong>Trend:</strong> Cybersecurity jobs are in HUGE demand with great pay!</p>
+            </div>
+            
+            <!-- Slide 19 -->
+            <div class="slide">
+                <h2>Slide 19: Ethical Hacking Summary</h2>
+                <p>The most important concept: <strong>Permission is everything!</strong></p>
+                <div class="comparison-box">
+                    <div class="comparison-item blue-team">
+                        <strong>✅ Legal Hacking</strong><br>
+                        • Have written permission
+                        <br>• Report bugs responsibly
+                        <br>• Don't steal data
+                        <br>• Work with companies
+                        <br>• Get paid fairly
+                    </div>
+                    <div class="comparison-item red-team">
+                        <strong>❌ Illegal Hacking</strong><br>
+                        • No permission
+                        <br>• Steal data
+                        <br>• Cause damage
+                        <br>• Keep it secret
+                        <br>• Face prison time
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 20 -->
+            <div class="slide">
+                <h2>Slide 20: Summary & Key Takeaways</h2>
+                <div class="key-takeaway">
+                    ✅ People hack for many reasons: money, power, activism, curiosity, or as a job
+                </div>
+                <div class="key-takeaway">
+                    ✅ White Hats find bugs legally, Black Hats steal data illegally, Gray Hats are in between
+                </div>
+                <div class="key-takeaway">
+                    ✅ Red Teams attack systems with permission, Blue Teams defend them
+                </div>
+                <div class="key-takeaway">
+                    ✅ Bug bounty programs pay hackers to find bugs = Win for everyone!
+                </div>
+                <div class="key-takeaway">
+                    ✅ Cybersecurity careers are in high demand with excellent salaries
+                </div>
+                <p style="margin-top: 30px; text-align: center;">
+                    <strong>🎓 Ready for Day 3? We'll open up computers and learn about hardware that makes it all possible!</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 20</span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

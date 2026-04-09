@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Bootcamp - From Layman to Technician</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .course-description {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .course-description h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .course-description p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .week-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .week-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .week-content {
+            padding: 20px;
+        }
+        
+        .day-link {
+            display: block;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f5f5f5;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .day-link:hover {
+            background: #667eea;
+            color: white;
+            padding-left: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Cybersecurity Bootcamp</h1>
+            <p>From Layman to Technician in 21 Days</p>
+        </header>
+        
+        <div class="course-description">
+            <h2>Welcome to Your Cybersecurity Journey!</h2>
+            <p><strong>What you'll learn:</strong> This comprehensive course takes you from zero to hero in cybersecurity. We explain complex concepts using everyday language, making it perfect for students with no background in technology.</p>
+            
+            <p><strong>What's special:</strong> Each day has 20 easy-to-understand slides with real-world examples, analogies, and practical exercises.</p>
+            <p><strong>Who this is for:</strong> Complete beginners, students, and anyone curious about how hacking and cybersecurity work.</p>
+        </div>
+        
+        <h2 style="color: white; text-align: center; margin-bottom: 30px;">📚 Course Weeks</h2>
+        
+        <div class="weeks-grid">
+            <div class="week-card">
+                <div class="week-header">Week 1: The "How & Why" of Cyber</div>
+                <div class="week-content">
+                    <a href="week1/day1/index.html" class="day-link">📍 Day 1: The Digital Map</a>
+                    <a href="week1/day2/index.html" class="day-link">🎯 Day 2: The Attacker's Mindset</a>
+                    <a href="week1/day3/index.html" class="day-link">⚙️ Day 3: Hardware & Ports</a>
+                    <a href="week1/day4/index.html" class="day-link">🔐 Day 4: Virtualization</a>
+                    <a href="week1/day5/index.html" class="day-link">🐧 Day 5: Linux for Hackers</a>
+                    <a href="week1/day6/index.html" class="day-link">❓ Day 6: Questions & Doubts</a>
+                </div>
+            </div>
+
+            <div class="week-card">
+                <div class="week-header">Week 2: Networking, Crypto & Labs</div>
+                <div class="week-content">
+                    <a href="week2/day6/index.html" class="day-link">🌐 Day 6: Networking Basics - Theory</a>
+                    <a href="week2/day7/index.html" class="day-link">🔑 Day 7: Cryptography 101 - Theory</a>
+                    <a href="week2/day8/index.html" class="day-link">🛡️ Day 8: Vulnerabilities & Defense - Theory</a>
+                    <a href="week2/day9/index.html" class="day-link">🖥️ Day 9: Networking Hands-on Lab - Practical</a>
+                    <a href="week2/day10/index.html" class="day-link">🔐 Day 10: Crypto & Vulnerability Lab - Practical</a>
+                    <a href="week2/day11/index.html" class="day-link">⚔️ Day 11: Ethical Hacking & Defense Lab - Practical</a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <footer>
+            <p>© 2026 Cybersecurity Bootcamp | Learn. Practice. Secure.</p>
+        </footer>
+    </div>
+</body>
+</html>

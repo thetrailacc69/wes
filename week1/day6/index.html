@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 6: Questions & Doubts - Ask Away!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ddd;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 1.1em;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #ff006e;
+            margin-left: 10px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .input-section {
+            background: #0f3460;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .input-section h2 {
+            color: #00d4ff;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #00d4ff;
+            padding-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #ff006e;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a2e;
+            color: #ddd;
+            border: 2px solid #00d4ff;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff006e;
+            box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            max-height: 200px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-btn {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+        
+        .add-btn:hover {
+            background: #ff006e;
+            color: white;
+        }
+        
+        .clear-btn {
+            background: #666;
+            color: white;
+        }
+        
+        .clear-btn:hover {
+            background: #888;
+        }
+        
+        .questions-section {
+            background: #0f3460;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .questions-section h2 {
+            color: #00d4ff;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #00d4ff;
+            padding-bottom: 15px;
+        }
+        
+        .question-count {
+            color: #ff006e;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #1a1a2e;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .questions-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .questions-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .questions-list::-webkit-scrollbar-track {
+            background: #1a1a2e;
+            border-radius: 5px;
+        }
+        
+        .questions-list::-webkit-scrollbar-thumb {
+            background: #00d4ff;
+            border-radius: 5px;
+        }
+        
+        .questions-list::-webkit-scrollbar-thumb:hover {
+            background: #ff006e;
+        }
+        
+        .question-item {
+            background: #1a1a2e;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #00d4ff;
+            border-radius: 5px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .question-item.category-doubt {
+            border-left-color: #ff006e;
+        }
+        
+        .question-title {
+            color: #ff006e;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            word-break: break-word;
+            display: block;
+        }
+        
+        .question-item.category-doubt .question-title {
+            color: #ff006e;
+        }
+        
+        .question-description {
+            color: #b0b0b0;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            word-break: break-word;
+            display: block;
+        }
+        
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            color: #aaa;
+        }
+        
+        .question-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .category-question {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+        
+        .category-doubt {
+            background: #ff006e;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+        
+        .delete-btn:hover {
+            background: #ff006e;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #aaa;
+        }
+        
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state-emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .tips-section {
+            background: #0f3460;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .tips-section h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff006e;
+            padding-bottom: 10px;
+        }
+        
+        .tips-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips-section li {
+            color: #e0e0e0;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .tips-section li:before {
+            content: "→";
+            color: #ff006e;
+            position: absolute;
+            left: 0;
+        }
+        
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="file://wsl.localhost/kali-linux/home/gaurav/ppts/index.html" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <h1>❓ Day 6: Questions & Doubts</h1>
+            <p>Ask anything you learned in Days 1-5. Save your Q&A for future reference!</p>
+        </div>
+        
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2>📝 Ask a Question</h2>
+                
+                <div class="form-group">
+                    <label for="questionType">Type of Query:</label>
+                    <select id="questionType" style="width: 100%; padding: 12px; background: #1a1a2e; color: #ddd; border: 2px solid #00d4ff; border-radius: 5px; font-size: 1em;">
+                        <option value="question">❓ Question</option>
+                        <option value="doubt">💭 Doubt/Clarification</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionTitle">Question Title:</label>
+                    <input type="text" id="questionTitle" placeholder="e.g., What is an IP address?" maxlength="100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionDescription">Answer (Optional):</label>
+                    <textarea id="questionDescription" placeholder="Provide more context or details about your question..."></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button class="add-btn" onclick="addQuestion()">✅ Add Question</button>
+                    <button class="clear-btn" onclick="clearForm()">🔄 Clear</button>
+                </div>
+                
+                <div class="tips-section">
+                    <h3>💡 Tips for Better Questions:</h3>
+                    <ul>
+                        <li>Be specific and clear in your question</li>
+                        <li>Include context from the topics covered</li>
+                        <li>Review the question before submitting</li>
+                        <li>Questions are saved permanently</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Questions Display Section -->
+            <div class="questions-section">
+                <h2>📚 Saved Questions</h2>
+                
+                <div class="question-count">
+                    Total Questions: <span id="questionCountNumber">0</span>
+                </div>
+                
+                <div class="questions-list" id="questionsList">
+                    <div class="empty-state">
+                        <div class="empty-state-emoji">📖</div>
+                        <p>No questions yet!</p>
+                        <p>Ask your first question →</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Local Storage Key
+        const STORAGE_KEY = 'cybersecurity_bootcamp_questions';
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuestions();
+        });
+        
+        // Add Question Function
+        function addQuestion() {
+            const type = document.getElementById('questionType').value;
+            const title = document.getElementById('questionTitle').value.trim();
+            const description = document.getElementById('questionDescription').value.trim();
+            
+            if (!title) {
+                alert('❌ Please enter a question title!');
+                return;
+            }
+            
+            // Create question object
+            const question = {
+                id: Date.now(),
+                type: type,
+                title: title,
+                description: description,
+                timestamp: new Date().toLocaleString('en-IN')
+            };
+            
+            // Get existing questions
+            let questions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            
+            // Add new question
+            questions.unshift(question);
+            
+            // Save to localStorage
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+            
+            // Clear form
+            clearForm();
+            
+            // Reload questions display
+            loadQuestions();
+            
+            // Show success message
+            alert('✅ Question added successfully!');
+        }
+        
+        // Clear Form Function
+        function clearForm() {
+            document.getElementById('questionType').value = 'question';
+            document.getElementById('questionTitle').value = '';
+            document.getElementById('questionDescription').value = '';
+            document.getElementById('questionTitle').focus();
+        }
+        
+        // Load and Display Questions
+        function loadQuestions() {
+            const questions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const questionsList = document.getElementById('questionsList');
+            const questionCount = document.getElementById('questionCountNumber');
+            
+            questionCount.textContent = questions.length;
+            
+            if (questions.length === 0) {
+                questionsList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-emoji">📖</div>
+                        <p>No questions yet!</p>
+                        <p>Ask your first question →</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            questionsList.innerHTML = questions.map(q => `
+                <div class="question-item category-${q.type}">
+                    <div class="question-title">Q: ${escapeHtml(q.title)}</div>
+                    ${q.description ? `<div class="question-description">Details: ${escapeHtml(q.description)}</div>` : ''}
+                    <div class="question-meta">
+                        <span class="question-category ${q.type === 'question' ? 'category-question' : 'category-doubt'}">
+                            ${q.type === 'question' ? '❓ Question' : '💭 Doubt'}
+                        </span>
+                        <span>${q.timestamp}</span>
+                        <button class="delete-btn" onclick="deleteQuestion(${q.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Delete Question Function
+        function deleteQuestion(id) {
+            if (confirm('Are you sure you want to delete this question?')) {
+                let questions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                questions = questions.filter(q => q.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+                loadQuestions();
+                alert('✅ Question deleted!');
+            }
+        }
+        
+        
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Keyboard shortcut: Press Ctrl/Cmd + Enter to submit
+        document.getElementById('questionDescription').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                addQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
